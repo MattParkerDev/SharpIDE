@@ -31,6 +31,9 @@ public static class FileIconHelper
 	private static readonly Texture2D _tscnIcon = ResourceLoader.Load<Texture2D>("uid://burx1v4x47omc");
 	private static readonly Texture2D _gdshaderIcon = ResourceLoader.Load<Texture2D>("uid://bd1qmh8tqfx3e");
 	private static readonly Texture2D _gdshaderincIcon = ResourceLoader.Load<Texture2D>("uid://cyxwhh12jffqn");
+	private static readonly Texture2D _iniIcon = ResourceLoader.Load<Texture2D>("uid://bmjgpjmsbi1jx");
+	private static readonly Texture2D _cfgIcon = ResourceLoader.Load<Texture2D>("uid://dd6u4smibqynm");
+	private static readonly Texture2D _3dModelIcon = ResourceLoader.Load<Texture2D>("uid://ydfx5kauq67p");
 	public static readonly Texture2D CsprojIcon = ResourceLoader.Load<Texture2D>("uid://cqt30ma6xgder");
 
 	private static readonly Texture2D _propsFileOverlayIcon = ResourceLoader.Load<Texture2D>("uid://fa7tdmldi206");
@@ -68,6 +71,9 @@ public static class FileIconHelper
 			".tscn" => _tscnIcon,
 			".gdshader" => _gdshaderIcon,
 			".gdshaderinc" => _gdshaderincIcon,
+			".ini" => _iniIcon,
+			".cfg" => _cfgIcon,
+			".abc" or ".usd" or ".obj" or ".ply" or ".stl" or ".fbx" or ".glb" or ".gltf" or ".3mf" or ".fcstd" or ".stp" or ".step" or ".blend" or ".blend1" => _3dModelIcon,
 			".csproj" => CsprojIcon,
 			_ => _genericFileIcon
 		};
