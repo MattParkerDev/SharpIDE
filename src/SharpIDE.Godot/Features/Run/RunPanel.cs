@@ -51,7 +51,7 @@ public partial class RunPanel : Control
 		var existingRunPanelTab = _tabsPanel.GetChildren().OfType<RunPanelTab>().SingleOrDefault(s => s.Project == projectModel);
 		if (existingRunPanelTab != null)
 		{
-			existingRunPanelTab.IsRunning = true;
+			existingRunPanelTab.SetRunning(true);
 			existingRunPanelTab.CloseWhenStopped = false;
 			_tabBar.SetTabIcon(existingRunPanelTab.TabBarTab, RunningIcon);
 			_tabBar.CurrentTab = existingRunPanelTab.TabBarTab;
@@ -63,13 +63,13 @@ public partial class RunPanel : Control
 
 		var runPanelTab = _runPanelTabScene.Instantiate<RunPanelTab>();
 		runPanelTab.Project = projectModel;
-		runPanelTab.IsRunning = true;
 		_tabBar.AddTab(projectModel.Name.Value);
 		var tabIdx = _tabBar.GetTabCount() - 1;
 		runPanelTab.TabBarTab = tabIdx;
 		_tabBar.SetTabIcon(runPanelTab.TabBarTab, RunningIcon);
 		_tabBar.CurrentTab = runPanelTab.TabBarTab;
 		_tabsPanel.AddChild(runPanelTab);
+		runPanelTab.SetRunning(true);
 		OnTabBarTabClicked(runPanelTab.TabBarTab);
 		runPanelTab.StartProjectProcessIo();
 	}
@@ -78,7 +78,7 @@ public partial class RunPanel : Control
 	{
 		var runPanelTab = _tabsPanel.GetChildren().OfType<RunPanelTab>().SingleOrDefault(s => s.Project == projectModel);
 		if (runPanelTab is null) return;
-		runPanelTab.IsRunning = false;
+		runPanelTab.SetRunning(false);
 		_tabBar.SetTabIcon(runPanelTab.TabBarTab, null);
 		if (runPanelTab.CloseWhenStopped) RemoveTab(runPanelTab);
 	}

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ouskvcd0yaub" path="res://Features/Run/RunPanelTab.cs" id="1_dx3i6"]
 [ext_resource type="PackedScene" uid="uid://beo6fg8r0ogxc" path="res://Features/TerminalBase/SharpIdeTerminal.tscn" id="2_6d1fj"]
+[ext_resource type="Texture2D" uid="uid://debdmtqgw5dhf" path="res://Features/Run/Resources/Stop.svg" id="3_stop1"]
 
 [node name="RunPanelTab" type="MarginContainer" unique_id=1492614733]
 anchors_preset = 15
@@ -11,5 +12,34 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_dx3i6")
 
-[node name="SharpIdeTerminal" parent="." unique_id=1494492756 instance=ExtResource("2_6d1fj")]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2066381547]
 layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=436901178]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="RunControls" type="HBoxContainer" parent="VBoxContainer/MarginContainer" unique_id=1621857709]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="StopButton" type="Button" parent="VBoxContainer/MarginContainer/RunControls" unique_id=1185730962]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"SubtleIconButton"
+theme_override_constants/icon_max_width = 18
+disabled = true
+tooltip_text = "Stop"
+icon = ExtResource("3_stop1")
+icon_alignment = 1
+
+[node name="SharpIdeTerminal" parent="VBoxContainer" unique_id=1494492756 instance=ExtResource("2_6d1fj")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3

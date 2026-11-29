@@ -54,7 +54,7 @@ public partial class DebugPanel : Control
 		var existingRunPanelTab = _tabsPanel.GetChildren().OfType<DebugPanelTab>().SingleOrDefault(s => s.Project == projectModel);
 		if (existingRunPanelTab != null)
 		{
-			existingRunPanelTab.IsRunning = true;
+			existingRunPanelTab.SetRunning(true);
 			existingRunPanelTab.CloseWhenStopped = false;
 			_tabBar.SetTabIcon(existingRunPanelTab.TabBarTab, RunningIcon);
 			_tabBar.CurrentTab = existingRunPanelTab.TabBarTab;
@@ -66,13 +66,13 @@ public partial class DebugPanel : Control
 
 		var debugPanelTab = _debugPanelTabScene.Instantiate<DebugPanelTab>();
 		debugPanelTab.Project = projectModel;
-		debugPanelTab.IsRunning = true;
 		_tabBar.AddTab(projectModel.Name.Value);
 		var tabIdx = _tabBar.GetTabCount() - 1;
 		debugPanelTab.TabBarTab = tabIdx;
 		_tabBar.SetTabIcon(debugPanelTab.TabBarTab, RunningIcon);
 		_tabBar.CurrentTab = debugPanelTab.TabBarTab;
 		_tabsPanel.AddChild(debugPanelTab);
+		debugPanelTab.SetRunning(true);
 		OnTabBarTabClicked(debugPanelTab.TabBarTab);
 		debugPanelTab.StartProjectProcessIo();
 	}
@@ -81,7 +81,7 @@ public partial class DebugPanel : Control
 	{
 		var debugPanelTab = _tabsPanel.GetChildren().OfType<DebugPanelTab>().SingleOrDefault(s => s.Project == projectModel);
 		if (debugPanelTab is null) return;
-		debugPanelTab.IsRunning = false;
+		debugPanelTab.SetRunning(false);
 		_tabBar.SetTabIcon(debugPanelTab.TabBarTab, null);
 		if (debugPanelTab.CloseWhenStopped) RemoveTab(debugPanelTab);
 	}

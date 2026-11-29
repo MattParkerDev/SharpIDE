@@ -20,6 +20,7 @@ public partial class DebugPanelTab : Control
 	private Button _stepOverButton = null!;
 	private Button _stepIntoButton = null!;
 	private Button _stepOutButton = null!;
+	private Button _stopButton = null!;
 	private int? _stoppedThreadId; // null when not at a stop point
 
 	[Inject] private readonly RunService _runService = null!;
@@ -27,7 +28,7 @@ public partial class DebugPanelTab : Control
 	public SharpIdeProjectModel Project { get; set; } = null!;
 	public int TabBarTab { get; set; }
 	/// <summary>Whether this tab's run/debug session is live. A project can be debugging while its run tab is from a previous, finished run</summary>
-	public bool IsRunning { get; set; }
+	public bool IsRunning { get; private set; }
 	public bool CloseWhenStopped { get; set; }
 
 	public override void _EnterTree()
@@ -45,6 +46,8 @@ public partial class DebugPanelTab : Control
 		_stepOverButton = GetNode<Button>("%StepOverButton");
 		_stepIntoButton = GetNode<Button>("%StepIntoButton");
 		_stepOutButton = GetNode<Button>("%StepOutButton");
+		_stopButton = GetNode<Button>("%StopButton");
+		_stopButton.Pressed += OnStopButtonPressed;
 		_continueButton.Pressed += () => SendDebuggerStep(_runService.SendDebuggerContinue);
 		_stepOverButton.Pressed += () => SendDebuggerStep(_runService.SendDebuggerStepOver);
 		_stepIntoButton.Pressed += () => SendDebuggerStep(_runService.SendDebuggerStepInto);
@@ -81,6 +84,20 @@ public partial class DebugPanelTab : Control
 	private async Task OnProjectStoppedRunning()
 	{
 		await this.InvokeAsync(() => SetStoppedThread(null));
+	}
+
+	[RequiresGodotUiThread]
+	public void SetRunning(bool isRunning)
+	{
+		IsRunning = isRunning;
+		_stopButton.Disabled = isRunning is false;
+	}
+
+	private void OnStopButtonPressed()
+	{
+		if (IsRunning is false) return;
+		_stopButton.Disabled = true; // Re-enabled if the project is started again
+		_ = Task.GodotRun(() => _runService.CancelRunningProject(Project));
 	}
 
 	private void SendDebuggerStep(Func<SharpIdeProjectModel, int, CancellationToken, Task> sendStep)

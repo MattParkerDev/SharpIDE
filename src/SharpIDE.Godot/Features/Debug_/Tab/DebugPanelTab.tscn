@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dx1c1gwgi8vud" path="res://Features/Debug_/Resources/StepOver.svg" id="6_sover"]
 [ext_resource type="Texture2D" uid="uid://dnflvyrme81ge" path="res://Features/Debug_/Resources/StepInto.svg" id="7_sinto"]
 [ext_resource type="Texture2D" uid="uid://cm6revw7ytex2" path="res://Features/Debug_/Resources/StepOut.svg" id="8_sout1"]
+[ext_resource type="Texture2D" uid="uid://debdmtqgw5dhf" path="res://Features/Run/Resources/Stop.svg" id="9_stop1"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_utxf4"]
 
@@ -93,6 +94,19 @@ theme_type_variation = &"SubtleIconButton"
 theme_override_constants/icon_max_width = 18
 disabled = true
 icon = ExtResource("8_sout1")
+icon_alignment = 1
+
+[node name="StopButton" type="Button" parent="VBoxContainer/MarginContainer/HBoxContainer/DebuggerControls" unique_id=1185730962]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_type_variation = &"SubtleIconButton"
+theme_override_constants/icon_max_width = 18
+disabled = true
+tooltip_text = "Stop"
+icon = ExtResource("9_stop1")
 icon_alignment = 1
 
 [node name="SubTabBar" type="TabBar" parent="VBoxContainer/MarginContainer/HBoxContainer" unique_id=1377902164]
