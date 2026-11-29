@@ -134,14 +134,6 @@ corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 corner_detail = 5
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_21uq4"]
-content_margin_left = 1.0
-content_margin_top = 0.0
-content_margin_right = 1.0
-content_margin_bottom = 1.0
-draw_center = false
-border_color = Color(0.16470589, 0.16862746, 0.17254902, 1)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_an00s"]
 content_margin_left = 10.0
 content_margin_top = 4.0
@@ -180,6 +172,14 @@ corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_21uq4"]
+content_margin_left = 1.0
+content_margin_top = 0.0
+content_margin_right = 1.0
+content_margin_bottom = 1.0
+draw_center = false
+border_color = Color(0.16470589, 0.16862746, 0.17254902, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5oigc"]
 content_margin_left = 4.0
@@ -563,6 +563,10 @@ CodeEdit/fonts/font = ExtResource("1_6e8is")
 CodeEdit/styles/completion = SubResource("StyleBoxFlat_38n5o")
 CodeEdit/styles/normal = SubResource("StyleBoxFlat_82udi")
 CodeEdit/styles/read_only = SubResource("StyleBoxFlat_82udi")
+CodeEditorTabBar/base_type = &"TabBar"
+CodeEditorTabBar/styles/tab_hovered = SubResource("StyleBoxFlat_an00s")
+CodeEditorTabBar/styles/tab_selected = SubResource("StyleBoxFlat_ua1vr")
+CodeEditorTabBar/styles/tab_unselected = SubResource("StyleBoxFlat_ml8q5")
 CodeEditorTabContainer/base_type = &"TabContainer"
 CodeEditorTabContainer/styles/panel = SubResource("StyleBoxFlat_21uq4")
 CodeEditorTabContainer/styles/tab_hovered = SubResource("StyleBoxFlat_an00s")

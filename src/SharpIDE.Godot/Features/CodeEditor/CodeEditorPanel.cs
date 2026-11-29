@@ -44,6 +44,7 @@ public partial class CodeEditorPanel : PanelContainer
 		tabBar.TabClosePressed += OnTabClosePressed;
 		tabBar.TabRmbClicked += OnTabRmbClicked;
 		GlobalEvents.Instance.DebuggerExecutionStopped.Subscribe(OnDebuggerExecutionStopped);
+		GlobalEvents.Instance.DebuggerExecutionContinued.Subscribe(OnDebuggerExecutionContinued);
 		GlobalEvents.Instance.ProjectStoppedDebugging.Subscribe(OnProjectStoppedDebugging);
 		GodotGlobalEvents.Instance.DebuggerStackFrameSelected.Subscribe(OnDebuggerStackFrameSelected);
 	}
@@ -355,6 +356,15 @@ public partial class CodeEditorPanel : PanelContainer
 			};
 			await task;
 		});
+	}
+
+	// Execution can be resumed from outside the editor, e.g. the debug tab's step buttons
+	private async Task OnDebuggerExecutionContinued(SharpIdeProjectModel project)
+	{
+		_debuggerExecutionStopInfoByProject.TryRemove(project, out _);
+		if (_selectedDebuggerProject != project) return;
+		_debuggerSelectionCancellationSeries.CreateNext();
+		await this.InvokeAsync(ClearExecutingLine);
 	}
 
 	private async Task OnProjectStoppedDebugging(SharpIdeProjectModel project)

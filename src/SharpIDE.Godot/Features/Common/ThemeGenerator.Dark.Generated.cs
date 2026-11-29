@@ -27,6 +27,7 @@ public static partial class ThemeGenerator
 
         var theme = new Theme();
         theme.DefaultFont = ResourceLoader.Load<Font>("uid://38igu11xwba6");
+        theme.SetTypeVariation("CodeEditorTabBar", "TabBar");
         theme.SetTypeVariation("CodeEditorTabContainer", "TabContainer");
         theme.SetTypeVariation("EditorHoverPopupPanelContainer", "PanelContainer");
         theme.SetTypeVariation("Gray500Label", "Label");
@@ -195,6 +196,7 @@ public static partial class ThemeGenerator
 	        CornerDetail = 5
         };
         theme.SetStylebox("tab_hovered", "CodeEditorTabContainer", tab_Hovered);
+        theme.SetStylebox("tab_hovered", "CodeEditorTabBar", tab_Hovered);
 
         var tab_Selected = new StyleBoxFlat
         {
@@ -212,6 +214,7 @@ public static partial class ThemeGenerator
 	        CornerDetail = 5
         };
         theme.SetStylebox("tab_selected", "CodeEditorTabContainer", tab_Selected);
+        theme.SetStylebox("tab_selected", "CodeEditorTabBar", tab_Selected);
 
         var tab_Unselected = new StyleBoxFlat
         {
@@ -229,6 +232,7 @@ public static partial class ThemeGenerator
 	        CornerDetail = 5
         };
         theme.SetStylebox("tab_unselected", "CodeEditorTabContainer", tab_Unselected);
+        theme.SetStylebox("tab_unselected", "CodeEditorTabBar", tab_Unselected);
 
         var codeEditorTabContainer_TabBarBackground = new StyleBoxFlat
         {

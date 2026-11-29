@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="fill: rgb(84, 154, 247);">
+  <path d="M0 0h24v24H0z" fill="none"/>
+  <path d="M12 16V8" fill="none" stroke="rgb(84, 154, 247)" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M7.5 9h9L12 4z"/>
+  <circle cx="12" cy="19.5" r="2.5"/>
+</svg>

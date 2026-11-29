@@ -3,6 +3,10 @@
 [ext_resource type="Script" uid="uid://b6gq81odfn8ok" path="res://Features/Debug_/Tab/DebugPanelTab.cs" id="1_ppo25"]
 [ext_resource type="PackedScene" uid="uid://bdu08nd7si641" path="res://Features/Debug_/Tab/SubTabs/ThreadsVariablesSubTab.tscn" id="2_e6ax5"]
 [ext_resource type="PackedScene" uid="uid://beo6fg8r0ogxc" path="res://Features/TerminalBase/SharpIdeTerminal.tscn" id="4_utxf4"]
+[ext_resource type="Texture2D" uid="uid://ckec76alat1q2" path="res://Features/Debug_/Resources/Continue.svg" id="5_cont1"]
+[ext_resource type="Texture2D" uid="uid://dx1c1gwgi8vud" path="res://Features/Debug_/Resources/StepOver.svg" id="6_sover"]
+[ext_resource type="Texture2D" uid="uid://dnflvyrme81ge" path="res://Features/Debug_/Resources/StepInto.svg" id="7_sinto"]
+[ext_resource type="Texture2D" uid="uid://cm6revw7ytex2" path="res://Features/Debug_/Resources/StepOut.svg" id="8_sout1"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_utxf4"]
 
@@ -15,31 +19,111 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ppo25")
 
-[node name="TabContainer" type="TabContainer" parent="." unique_id=1604903437]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1263950418]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_type_variation = &"CodeEditorTabContainer"
+theme_override_constants/separation = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=1840226633]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer" unique_id=512094837]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DebuggerControls" type="HBoxContainer" parent="VBoxContainer/MarginContainer/HBoxContainer" unique_id=903417265]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="ContinueButton" type="Button" parent="VBoxContainer/MarginContainer/HBoxContainer/DebuggerControls" unique_id=1730294851]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_type_variation = &"SubtleIconButton"
+theme_override_constants/icon_max_width = 18
+disabled = true
+tooltip_text = "Continue"
+icon = ExtResource("5_cont1")
+icon_alignment = 1
+
+[node name="StepOverButton" type="Button" parent="VBoxContainer/MarginContainer/HBoxContainer/DebuggerControls" unique_id=662018734]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_type_variation = &"SubtleIconButton"
+theme_override_constants/icon_max_width = 18
+disabled = true
+tooltip_text = "Step Over"
+icon = ExtResource("6_sover")
+icon_alignment = 1
+
+[node name="StepIntoButton" type="Button" parent="VBoxContainer/MarginContainer/HBoxContainer/DebuggerControls" unique_id=1419557302]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_type_variation = &"SubtleIconButton"
+theme_override_constants/icon_max_width = 18
+disabled = true
+tooltip_text = "Step Into"
+icon = ExtResource("7_sinto")
+icon_alignment = 1
+
+[node name="StepOutButton" type="Button" parent="VBoxContainer/MarginContainer/HBoxContainer/DebuggerControls" unique_id=287640913]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_type_variation = &"SubtleIconButton"
+theme_override_constants/icon_max_width = 18
+disabled = true
+tooltip_text = "Step Out"
+icon = ExtResource("8_sout1")
+icon_alignment = 1
+
+[node name="SubTabBar" type="TabBar" parent="VBoxContainer/MarginContainer/HBoxContainer" unique_id=1377902164]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"CodeEditorTabBar"
 theme_override_constants/tab_separation = 4
+
+[node name="TabContainer" type="TabContainer" parent="VBoxContainer" unique_id=1604903437]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"CodeEditorTabContainer"
 theme_override_styles/panel = SubResource("StyleBoxEmpty_utxf4")
 current_tab = 0
+tabs_visible = false
 
-[node name="Threads & Variables" type="Control" parent="TabContainer" unique_id=18221529]
+[node name="Threads & Variables" type="Control" parent="VBoxContainer/TabContainer" unique_id=18221529]
 layout_mode = 2
 metadata/_tab_index = 0
 
-[node name="ThreadsVariablesSubTab" parent="TabContainer/Threads & Variables" unique_id=339434233 instance=ExtResource("2_e6ax5")]
+[node name="ThreadsVariablesSubTab" parent="VBoxContainer/TabContainer/Threads & Variables" unique_id=339434233 instance=ExtResource("2_e6ax5")]
 unique_name_in_owner = true
 layout_mode = 1
 
-[node name="Console" type="Control" parent="TabContainer" unique_id=1427725313]
+[node name="Console" type="Control" parent="VBoxContainer/TabContainer" unique_id=1427725313]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 
-[node name="SharpIdeTerminal" parent="TabContainer/Console" unique_id=707289565 instance=ExtResource("4_utxf4")]
+[node name="SharpIdeTerminal" parent="VBoxContainer/TabContainer/Console" unique_id=707289565 instance=ExtResource("4_utxf4")]
 unique_name_in_owner = true
 layout_mode = 1
