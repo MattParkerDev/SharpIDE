@@ -169,7 +169,7 @@ GetDiagnostics"
 layout_mode = 0
 offset_left = 750.0
 offset_top = 199.0
-offset_right = 1040.0
+offset_right = 1110.0
 offset_bottom = 355.0
 mouse_filter = 1
 position_offset = Vector2(750, 199)

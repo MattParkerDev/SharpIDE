@@ -134,14 +134,6 @@ corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 corner_detail = 5
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_21uq4"]
-content_margin_left = 1.0
-content_margin_top = 0.0
-content_margin_right = 1.0
-content_margin_bottom = 1.0
-draw_center = false
-border_color = Color(0, 0, 0, 0.6)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_an00s"]
 content_margin_left = 10.0
 content_margin_top = 4.0
@@ -180,6 +172,14 @@ corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_21uq4"]
+content_margin_left = 1.0
+content_margin_top = 0.0
+content_margin_right = 1.0
+content_margin_bottom = 1.0
+draw_center = false
+border_color = Color(0, 0, 0, 0.6)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5oigc"]
 content_margin_left = 4.0
