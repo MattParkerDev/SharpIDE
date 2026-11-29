@@ -19,6 +19,7 @@ public partial class RunProjectsComponent : MarginContainer
 	private readonly List<RunMenuItemContainer> _runMenuItemContainers = [];
 	private RunMenuItemContainer? _activeRunMenuItemContainer;
 	private IDisposable? _activeProjectNameSubscription;
+	private string _loadingText = null!;
 
 	private readonly PackedScene _runMenuItemScene = ResourceLoader.Load<PackedScene>("res://Features/Run/RunMenuItem.tscn");
 	private readonly StringName _buildAnimationName = "BuildingAnimation";
@@ -34,6 +35,7 @@ public partial class RunProjectsComponent : MarginContainer
 		_animatedTextureParentControl = GetNode<Control>("%AnimatedTextureParentControl");
 		_buildAnimationPlayer = GetNode<AnimationPlayer>("AnimationPlayer");
 		_runMenuPopupVbox = _runMenuPopup.GetNode<VBoxContainer>("MarginContainer/VBoxContainer");
+		_loadingText = _projectListMenuButton.Text;
 		_runMenuPopupVbox.MinimumSizeChanged += OnRunMenuMinimumSizeChanged;
 		_runMenuPopup.PopupHide += OnRunMenuPopupHidden;
 		_projectListMenuButton.Pressed += OnProjectListMenuButtonPressed;
@@ -82,11 +84,13 @@ public partial class RunProjectsComponent : MarginContainer
 						break;
 				}
 			}), configureAwait: false).AddTo(this);
+		UpdateRunMenuButton(); // handles solutions with no projects at all
 	}
 
 	[RequiresGodotUiThread]
 	private void BindProject(SharpIdeProjectModel project, RunMenuItemContainer runMenuItemContainer)
 	{
+		runMenuItemContainer.Project = project;
 		_runMenuItemContainers.Add(runMenuItemContainer);
 		runMenuItemContainer.ProjectSubscription = project.ActiveMsBuildProjectLoadResult.SubscribeOnThreadPool().ObserveOnThreadPool()
 			.SubscribeAwait(async (_, ct) => await this.InvokeAsync(() => UpdateProjectDisplay(project, runMenuItemContainer)), configureAwait: false);
@@ -164,7 +168,6 @@ public partial class RunProjectsComponent : MarginContainer
 
 		if (container?.MenuItem is not { } menuItem)
 		{
-			_projectListMenuButton.Text = "No runnable projects";
 			UpdateRunMenuButton();
 			return;
 		}
@@ -214,6 +217,11 @@ public partial class RunProjectsComponent : MarginContainer
 		_projectListMenuButton.Disabled = _runMenuItemContainers.All(s => s.MenuItem is null);
 		var activeProject = _activeRunMenuItemContainer?.MenuItem?.Project;
 		var hasActiveProject = activeProject is not null;
+		if (!hasActiveProject)
+		{
+			var anyProjectLoading = _runMenuItemContainers.Any(s => s.Project?.IsLoading is true);
+			_projectListMenuButton.Text = anyProjectLoading ? _loadingText : "No runnable projects";
+		}
 		var isRunning = activeProject?.Running is true;
 		var isBuilding = _activeRunMenuItemContainer?.MenuItem?.IsBuilding is true;
 		_runButton.Visible = !isRunning && !isBuilding;
@@ -283,6 +291,7 @@ public partial class RunProjectsComponent : MarginContainer
 
 	private sealed class RunMenuItemContainer
 	{
+		public SharpIdeProjectModel? Project { get; set; }
 		public RunMenuItem? MenuItem { get; set; }
 		public IDisposable? ProjectSubscription { get; set; }
 	}
