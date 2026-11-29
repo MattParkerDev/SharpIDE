@@ -26,6 +26,9 @@ public partial class DebugPanelTab : Control
 
 	public SharpIdeProjectModel Project { get; set; } = null!;
 	public int TabBarTab { get; set; }
+	/// <summary>Whether this tab's run/debug session is live. A project can be debugging while its run tab is from a previous, finished run</summary>
+	public bool IsRunning { get; set; }
+	public bool CloseWhenStopped { get; set; }
 
 	public override void _EnterTree()
 	{
