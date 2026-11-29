@@ -1,0 +1,15 @@
+# Third-Party Notices
+
+SharpIDE includes material from the third-party sources listed below. These are licensed to you under their original terms, not under the SharpIDE license.
+
+## Godot Engine logo
+
+- **Used in:** the Godot file-type icons in `src/SharpIDE.Godot/Features/SolutionExplorer/Resources/FileExtensions/` (`GodotProjectFile.svg`, `GodotResourceFile.svg`, `GodotSceneFile.svg`, `GodotScriptFile.svg`, `GodotShaderFile.svg`, `GodotShaderIncludeFile.svg`, `GodotTextResourceFile.svg`, `GodotTextSceneFile.svg`)
+- **Copyright:** Copyright (c) 2017 Andrea Calabró
+- **License:** [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)
+- **Source:** https://github.com/godotengine/godot/blob/master/misc/logo/LICENSE.txt
+- **Changes:** the logo has been recoloured and overlaid with file-type labels.
+
+## Bundled Godot addons
+
+The addons under `src/SharpIDE.Godot/addons/` ship with their own license and notice files in their respective folders.
