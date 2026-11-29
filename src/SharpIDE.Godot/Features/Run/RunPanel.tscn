@@ -53,10 +53,17 @@ theme_override_constants/margin_bottom = 5
 layout_mode = 2
 text = "Run"
 
-[node name="TabBar" type="TabBar" parent="VBoxContainer/HBoxContainer" unique_id=1042114678]
+[node name="TabBarMarginContainer" type="MarginContainer" parent="VBoxContainer/HBoxContainer" unique_id=1926450318]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_top = 6
+
+[node name="TabBar" type="TabBar" parent="VBoxContainer/HBoxContainer/TabBarMarginContainer" unique_id=1042114678]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/icon_max_width = 16
+theme_override_constants/tab_separation = 4
 current_tab = 0
 tab_close_display_policy = 2
 tab_count = 1
