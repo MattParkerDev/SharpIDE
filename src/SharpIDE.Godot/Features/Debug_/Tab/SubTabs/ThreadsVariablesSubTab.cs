@@ -169,7 +169,7 @@ public partial class ThreadsVariablesSubTab : Control
 				stackFrame = await ResolveAndReplaceStackFrame(stackFrame);
 			}
 			if (cancellationToken.IsCancellationRequested) return;
-			GodotGlobalEvents.Instance.DebuggerStackFrameSelected.InvokeParallelFireAndForget(Project, stackFrame);
+			GodotGlobalEvents.Instance.DebuggerStackFrameSelected.InvokeParallelFireAndForget(Project, stackFrame, false);
 			var variablesTask = _runService.GetVariablesForStackFrame(Project, frameId);
 			var expressionContextTask = SetExpressionContextAsync(stackFrame);
 			await Task.WhenAll(variablesTask, expressionContextTask);
@@ -202,7 +202,7 @@ public partial class ThreadsVariablesSubTab : Control
 			{
 				stackFrame = await ResolveAndReplaceStackFrame(stackFrame);
 			}
-			GodotGlobalEvents.Instance.DebuggerStackFrameSelected.InvokeParallelFireAndForget(Project, stackFrame);
+			GodotGlobalEvents.Instance.DebuggerStackFrameSelected.InvokeParallelFireAndForget(Project, stackFrame, true);
 		});
 	}
 

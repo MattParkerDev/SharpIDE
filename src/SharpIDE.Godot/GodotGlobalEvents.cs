@@ -14,7 +14,8 @@ public class GodotGlobalEvents
 	public EventWrapper<ToolPaneType, Task> ToolPaneExternallyActivated { get; } = new(_ => Task.CompletedTask);
 	public EventWrapper<SharpIdeFile, SharpIdeFileLinePosition?, Task> FileSelected { get; } = new((_, _) => Task.CompletedTask);
 	public EventWrapper<SharpIdeFile, SharpIdeFileLinePosition?, Task> FileExternallySelected { get; } = new((_, _) => Task.CompletedTask);
-	public EventWrapper<SharpIdeProjectModel, StackFrameModel?, Task> DebuggerStackFrameSelected { get; } = new((_, _) => Task.CompletedTask);
+	/// <remarks>selectProject: true when the user switched to this project's debug tab, making it the selected debugger project</remarks>
+	public EventWrapper<SharpIdeProjectModel, StackFrameModel?, bool, Task> DebuggerStackFrameSelected { get; } = new((_, _, _) => Task.CompletedTask);
 	public EventWrapper<LightOrDarkTheme, Task> TextEditorThemeChanged { get; } = new(_ => Task.CompletedTask);
 	public EventWrapper<bool, Task> TextEditorCodeFoldingChanged { get; } = new(_ => Task.CompletedTask);
 }
