@@ -10,6 +10,14 @@ SharpIDE includes material from the third-party sources listed below. These are 
 - **Source:** https://github.com/godotengine/godot/blob/master/misc/logo/LICENSE.txt
 - **Changes:** the logo has been recoloured and overlaid with file-type labels.
 
+## Material Icons
+
+- **Used in:** `src/SharpIDE.Godot/Features/Problems/Resources/` (`Error.svg`, `Warning.svg`) and `src/SharpIDE.Godot/Features/Run/Resources/` (`Debug.svg`, `Run.svg`, `Running.svg`, `Stop.svg`), obtained via [MudBlazor](https://github.com/MudBlazor/MudBlazor)
+- **Copyright:** Copyright Google LLC
+- **License:** [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0)
+- **Source:** https://github.com/google/material-design-icons
+- **Changes:** icons have been recoloured.
+
 ## Bundled Godot addons
 
 The addons under `src/SharpIDE.Godot/addons/` ship with their own license and notice files in their respective folders.

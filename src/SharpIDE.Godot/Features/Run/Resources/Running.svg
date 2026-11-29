@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" class="mud-icon-root mud-svg-icon mud-success-text mud-icon-size-small pa-1" focusable="false" viewBox="0 0 24 24" aria-hidden="true" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
   <path d="M0 0h24v24H0z" fill="none"/>
   <path d="M 12 5.847 C 8.597 5.847 5.847 8.597 5.847 12 C 5.847 15.403 8.597 18.153 12 18.153 C 15.403 18.153 18.153 15.403 18.153 12 C 18.153 8.597 15.403 5.847 12 5.847 Z" style="fill: rgb(11, 186, 131);"/>
 </svg>
