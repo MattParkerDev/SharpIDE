@@ -71,7 +71,8 @@ public partial class CustomFoldableContainer : Container
 		if (what == NotificationThemeChanged) ApplyTheme();
 		else if (what == NotificationSortChildren) LayOutChildren();
 		// Content added while folded is hidden too
-		else if (what == NotificationChildOrderChanged) UpdateFolding();
+		// While this is being freed, the title bar (the first child) is freed before the content, and each content child's removal notifies us again
+		else if (what == NotificationChildOrderChanged && IsInstanceValid(_titleBar)) UpdateFolding();
 	}
 
 	private void ApplyTheme()
