@@ -17,13 +17,13 @@ public partial class InvertedVSplitContainer : VSplitContainer
 		_invertedCollapsed = collapsed;
 		if (collapsed)
 		{
-			SplitOffset = (int)Size.Y + 100;
+			SplitOffsets = [(int)Size.Y + 100];
 			DraggingEnabled = false;
 			AddThemeConstantOverride(ThemeStringNames.Separation, 0);
 		}
 		else
 		{
-			SplitOffset = (int)Size.Y - _invertedOffset;
+			SplitOffsets = [(int)Size.Y - _invertedOffset];
 			DraggingEnabled = true;
 			AddThemeConstantOverride(ThemeStringNames.Separation, _separationWhenUncollapsed);
 		}
@@ -37,14 +37,14 @@ public partial class InvertedVSplitContainer : VSplitContainer
 
 	private void OnDragged(long offset)
 	{
-		_invertedOffset = (int)Size.Y - SplitOffset;
+		_invertedOffset = (int)Size.Y - SplitOffsets[0];
 	}
 
 	public override void _Notification(int what)
 	{
 		if (what == NotificationResized && _invertedCollapsed is false)
 		{
-			SplitOffset = (int)Size.Y - _invertedOffset;
+			SplitOffsets = [(int)Size.Y - _invertedOffset];
 		}
 	}
 }
