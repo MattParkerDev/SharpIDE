@@ -31,15 +31,14 @@ theme_override_constants/separation = 2
 unique_name_in_owner = true
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
+tooltip_text = "Stop"
 focus_mode = 0
 theme_type_variation = &"SubtleIconButton"
 theme_override_constants/icon_max_width = 18
 disabled = true
-tooltip_text = "Stop"
 icon = ExtResource("3_stop1")
 icon_alignment = 1
 
 [node name="SharpIdeTerminal" parent="VBoxContainer" unique_id=1494492756 instance=ExtResource("2_6d1fj")]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 3

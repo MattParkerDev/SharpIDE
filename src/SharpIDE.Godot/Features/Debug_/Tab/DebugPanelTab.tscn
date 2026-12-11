@@ -101,11 +101,11 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 size_flags_vertical = 4
+tooltip_text = "Stop"
 focus_mode = 0
 theme_type_variation = &"SubtleIconButton"
 theme_override_constants/icon_max_width = 18
 disabled = true
-tooltip_text = "Stop"
 icon = ExtResource("9_stop1")
 icon_alignment = 1
 

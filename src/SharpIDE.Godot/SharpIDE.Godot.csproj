@@ -1,4 +1,4 @@
-<Project Sdk="Godot.NET.Sdk/4.7.2">
+<Project Sdk="Godot.NET.Sdk/4.8.0">
   <!-- Remember to bump version in create-release.yml when updating godot -->
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
