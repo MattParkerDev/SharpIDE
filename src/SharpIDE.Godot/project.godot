@@ -28,6 +28,7 @@ DiAutoload="*res://DiAutoload.cs"
 
 [display]
 
+window/size/enable_toggle_fullscreen_shortcut=false
 window/energy_saving/keep_screen_on=false
 
 [dotnet]
