@@ -9,6 +9,8 @@ public partial class SharpIdeTerminal : Control
 	private Terminal _terminal = null!;
 	// Written by AttachProcessIo (UI thread) and DetachProcessIo (any thread), read on the UI thread
 	private StandardIo? _attachedIo;
+	// Whether the terminal has been laid out at least once (it has raised SizeChanged), so its cols/rows are real.
+	private bool _laidOut;
 
 	public override void _Ready()
 	{
@@ -24,7 +26,10 @@ public partial class SharpIdeTerminal : Control
 	public void AttachProcessIo(StandardIo io)
 	{
 		Volatile.Write(ref _attachedIo, io);
-		io.ResizeTerminal(_terminal.GetCols(), _terminal.GetRows());
+		// Until the terminal's first layout (container sorts are deferred, and skip hidden children), its size is a placeholder (32x32 -> 2x1 cols/rows).
+		// Resizing the PTY to that would wrap the process' output to 2 columns - skip it, SizeChanged resizes the PTY once layout gives the terminal its real size.
+		// Until then the PTY keeps its default size (RunService.DefaultTerminalCols/Rows)
+		if (_laidOut) io.ResizeTerminal(_terminal.GetCols(), _terminal.GetRows());
 	}
 
 	/// Disconnects <paramref name="io"/>, if it is still the attached IO - a late detach from a previous run will not detach a newer one
@@ -50,6 +55,7 @@ public partial class SharpIdeTerminal : Control
 
 	private void OnTerminalSizeChanged(Vector2I newSize)
 	{
+		_laidOut = true;
 		Volatile.Read(ref _attachedIo)?.ResizeTerminal(newSize.X, newSize.Y);
 	}
 
