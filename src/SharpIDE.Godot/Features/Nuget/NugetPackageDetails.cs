@@ -53,6 +53,7 @@ public partial class NugetPackageDetails : VBoxContainer
 	[Inject] private readonly NugetPackageIconCacheService _nugetPackageIconCacheService = null!;
 	[Inject] private readonly NugetClientService _nugetClientService = null!;
 	[Inject] private readonly SharpIdeSolutionAccessor _sharpIdeSolutionAccessor = null!;
+	[Inject] private readonly PackageReferenceService _packageReferenceService = null!;
 	public override void _Ready()
 	{
 		_packageIconTextureRect = GetNode<TextureRect>("%PackageIconTextureRect");
@@ -133,11 +134,11 @@ public partial class NugetPackageDetails : VBoxContainer
 		_ => reference.InstalledVersion.ToNormalizedString()
 	};
 
-	/// Changes each project in turn - a change restores, and only one can run at a time - then raises PackageReferencesChanged once. Call on the UI thread
+	/// Changes the projects together, with one restore, then raises PackageReferencesChanged once. Call on the UI thread
 	private void ChangeProjects(List<PackageChangeDialogRow> rows, bool remove)
 	{
 		var changes = rows
-			.Select((row, index) => (row.Entry, Change: row.Entry.BeginChange(remove, queued: index > 0)))
+			.Select(row => (row.Entry, Change: row.Entry.BeginChange(remove)))
 			.Where(c => c.Change is not null)
 			.ToList();
 		if (changes.Count is 0) return;
@@ -146,18 +147,20 @@ public partial class NugetPackageDetails : VBoxContainer
 		_ = Task.GodotRun(async () =>
 		{
 			var anySucceeded = false;
+			IReadOnlyList<PackageReferenceChangeResult>? results = null;
 			try
 			{
-				foreach (var (entry, change) in changes)
-				{
-					var result = await entry.RunChangeAsync(change!);
-					anySucceeded |= result.Success;
-				}
+				results = await _packageReferenceService.ChangeAsync(changes.Select(c => c.Change!).ToList());
+				anySucceeded = results.Any(r => r.Success);
 			}
 			finally
 			{
 				await this.InvokeAsync(() =>
 				{
+					foreach (var (index, (entry, change)) in changes.Index())
+					{
+						entry.EndChange(results?[index] ?? new PackageReferenceChangeResult(change!, false, "The change failed", []));
+					}
 					_changingProjects = false;
 					DisplayRelevantButtons();
 				});

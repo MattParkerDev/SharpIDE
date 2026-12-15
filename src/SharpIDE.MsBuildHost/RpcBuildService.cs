@@ -66,13 +66,10 @@ public class RpcBuildService : IRpcBuildService
 		return new RunBuildResultDto(MapResult(buildResult.OverallResult), buildResult.Exception?.Message, properties);
 	}
 
-	public Task<PackageReferenceChangeResultDto> AddOrUpdatePackageReferenceAsync(string projectFilePath, string packageId, string version, CancellationToken cancellationToken = default)
-		=> _packageReferenceEditor.AddOrUpdateAsync(projectFilePath, packageId, version, cancellationToken);
+	public Task<PackageReferenceBatchResultDto> ChangePackageReferencesAsync(string solutionFilePath, List<PackageReferenceChangeDto> changes, CancellationToken cancellationToken = default)
+		=> _packageReferenceEditor.ChangeAsync(solutionFilePath, changes, cancellationToken);
 
-	public Task<PackageReferenceChangeResultDto> RemovePackageReferenceAsync(string projectFilePath, string packageId, CancellationToken cancellationToken = default)
-		=> _packageReferenceEditor.RemoveAsync(projectFilePath, packageId, cancellationToken);
-
-	/// Restores the project in a build session of its own, as -restore does, so a build after it evaluates the props/targets restore wrote.
+	/// Restores the solution or project in a build session of its own, as -restore does, so a build after it evaluates the props/targets restore wrote.
 	/// Returns the errors restore logged (NU1202, NU1605...) when it fails.
 	private async Task<(bool Success, List<string> Errors)> RestoreAsync(string projectFilePath, CancellationToken cancellationToken)
 	{

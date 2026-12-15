@@ -7,50 +7,59 @@ using SharpIDE.MsBuildHost.Contracts;
 
 namespace SharpIDE.Application.Features.Nuget;
 
-public sealed record PackageReferenceChangeResult(bool Success, string? Error, IReadOnlyList<string> ChangedFiles, IReadOnlyList<string> Errors);
+/// A package added to the project, or moved to Version where it references it already - or removed from it when Version is null
+public sealed record PackageReferenceChange(SharpIdeProjectModel Project, string PackageId, NuGetVersion? Version)
+{
+	public bool IsRemove => Version is null;
+}
 
-/// Adds, updates and removes a project's package references. SharpIDE.MsBuildHost writes the files where the project's evaluation keeps each version, then restores,
-/// putting the files back when restore fails. The project is then re-evaluated, so it is current by the time this returns.
+public sealed record PackageReferenceChangeResult(PackageReferenceChange Change, bool Success, string? Error, IReadOnlyList<string> Errors);
+
+/// Adds, updates and removes projects' package references. SharpIDE.MsBuildHost writes the files where each project's evaluation keeps the version, then restores the solution once,
+/// putting back the changes restore fails on. The changed projects are then re-evaluated, so they are current by the time this returns.
 public class PackageReferenceService(BuildService buildService, ProjectEvaluationService projectEvaluationService, ILogger<PackageReferenceService> logger)
 {
 	private readonly BuildService _buildService = buildService;
 	private readonly ProjectEvaluationService _projectEvaluationService = projectEvaluationService;
 	private readonly ILogger<PackageReferenceService> _logger = logger;
 
-	/// Adds the package at the version, or moves it to the version when the project references it already
-	public Task<PackageReferenceChangeResult> AddOrUpdateAsync(SharpIdeProjectModel project, string packageId, NuGetVersion version, CancellationToken cancellationToken = default)
-		=> ChangeAsync(project, $"Install {packageId} {version.ToNormalizedString()}", (rpc, ct) => rpc.AddOrUpdatePackageReferenceAsync(project.FilePath, packageId, version.ToNormalizedString(), ct), cancellationToken);
-
-	public Task<PackageReferenceChangeResult> RemoveAsync(SharpIdeProjectModel project, string packageId, CancellationToken cancellationToken = default)
-		=> ChangeAsync(project, $"Remove {packageId}", (rpc, ct) => rpc.RemovePackageReferenceAsync(project.FilePath, packageId, ct), cancellationToken);
-
-	private async Task<PackageReferenceChangeResult> ChangeAsync(SharpIdeProjectModel project, string description, Func<IRpcBuildService, CancellationToken, Task<PackageReferenceChangeResultDto>> change, CancellationToken cancellationToken)
+	/// Makes the changes together, with one restore. Returns how each went, in the order given.
+	public async Task<IReadOnlyList<PackageReferenceChangeResult>> ChangeAsync(IReadOnlyList<PackageReferenceChange> changes, CancellationToken cancellationToken = default)
 	{
 		using var _ = SharpIdeOtel.Source.StartActivity($"{nameof(PackageReferenceService)}.{nameof(ChangeAsync)}");
-		PackageReferenceChangeResultDto result;
+		if (changes.Count is 0) return [];
+		if (_projectEvaluationService.SolutionModel is not { } solutionModel) return Failed(changes, "No solution is open");
+
+		PackageReferenceBatchResultDto result;
 		try
 		{
-			result = await _buildService.ChangePackageReferenceAsync(change, cancellationToken).ConfigureAwait(false);
-		}
-		catch (InvalidOperationException ex)
-		{
-			// A build is already running
-			return new PackageReferenceChangeResult(false, ex.Message, [], []);
+			var changeDtos = changes.Select(c => new PackageReferenceChangeDto(c.Project.FilePath, c.PackageId, c.Version?.ToNormalizedString())).ToList();
+			result = await _buildService.ChangePackageReferencesAsync(solutionModel.FilePath, changeDtos, cancellationToken).ConfigureAwait(false);
 		}
 		catch (Exception ex)
 		{
-			_logger.LogError(ex, "{Description} in {Project} failed", description, project.Name.Value);
-			return new PackageReferenceChangeResult(false, ex.Message, [], []);
+			_logger.LogError(ex, "Changing {ChangeCount} package references failed", changes.Count);
+			return Failed(changes, ex.Message);
 		}
 
-		if (result.Success) _logger.LogInformation("{Description} in {Project}: wrote {Files}", description, project.Name.Value, string.Join(", ", result.ChangedFiles.Select(Path.GetFileName)));
-		else _logger.LogWarning("{Description} in {Project} failed: {Error}", description, project.Name.Value, result.Error);
+		var results = changes.Zip(result.Outcomes, (change, outcome) => new PackageReferenceChangeResult(change, outcome.Success, outcome.Error, outcome.Errors)).ToList();
+		foreach (var changeResult in results)
+		{
+			var (change, success, error, _) = changeResult;
+			var description = change.IsRemove ? $"Remove {change.PackageId}" : $"Install {change.PackageId} {change.Version!.ToNormalizedString()}";
+			if (success) _logger.LogInformation("{Description} in {Project}", description, change.Project.Name.Value);
+			else _logger.LogWarning("{Description} in {Project} failed: {Error}", description, change.Project.Name.Value, error);
+		}
+		if (result.ChangedFiles.Count > 0) _logger.LogInformation("Package reference changes wrote {Files}", string.Join(", ", result.ChangedFiles.Select(Path.GetFileName)));
 
-		// The host's evaluations still hold the files as they were - and on failure, the files may have been put back over a change made meanwhile
+		// The host's evaluations still hold the files as they were - and where a change was put back, the files may have been put back over a change made meanwhile
 		if (result.ChangedFiles.Count > 0)
 		{
-			await _projectEvaluationService.ReloadForChangedFilesAsync([.. result.ChangedFiles, project.FilePath], CancellationToken.None).ConfigureAwait(false);
+			await _projectEvaluationService.ReloadForChangedFilesAsync([.. result.ChangedFiles, .. changes.Select(c => c.Project.FilePath).Distinct()], CancellationToken.None).ConfigureAwait(false);
 		}
-		return new PackageReferenceChangeResult(result.Success, result.Error, result.ChangedFiles, result.Errors);
+		return results;
 	}
+
+	private static List<PackageReferenceChangeResult> Failed(IReadOnlyList<PackageReferenceChange> changes, string error)
+		=> changes.Select(c => new PackageReferenceChangeResult(c, false, error, [])).ToList();
 }

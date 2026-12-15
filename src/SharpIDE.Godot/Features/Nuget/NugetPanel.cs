@@ -456,30 +456,29 @@ public partial class NugetPanel : Control
 		if (_updatingPackages is false) _packagesToUpdateUpdateButton.Text = selectedCount is 0 ? "Update" : $"Update ({selectedCount})";
 	}
 
-	/// Moves each ticked package to its latest version in every project referencing an older one - one project at a time, as each change restores - then reads the packages again
+	/// Moves each ticked package to its latest version in every project referencing an older one - all together, with one restore - then reads the packages again
 	private void UpdateSelectedPackages()
 	{
 		if (_updatingPackages) return;
 		var changes = _updateRows
 			.Where(r => r.CheckBox.ButtonPressed)
-			.SelectMany(r => GetUpdates(r.Package).Select(u => (r.Package.PackageId, u.Project, u.Version)))
+			.SelectMany(r => GetUpdates(r.Package).Select(u => new PackageReferenceChange(u.Project, r.Package.PackageId, u.Version)))
 			.ToList();
 		if (changes.Count is 0) return;
 		_updatingPackages = true;
 		UpdateUpdateControls();
+		_packagesToUpdateUpdateButton.Text = changes.Count is 1 ? "Updating..." : $"Updating {changes.Count}...";
 		_ = Task.GodotRun(async () =>
 		{
 			var failures = new List<string>();
 			var anySucceeded = false;
 			try
 			{
-				foreach (var (index, (packageId, project, version)) in changes.Index())
-				{
-					await this.InvokeAsync(() => _packagesToUpdateUpdateButton.Text = $"Updating {index + 1}/{changes.Count}...");
-					var result = await _packageReferenceService.AddOrUpdateAsync(project, packageId, version);
-					anySucceeded |= result.Success;
-					if (result.Success is false) failures.Add($"{packageId} {version.ToNormalizedString()} in {project.Name.Value}: {result.Error ?? "the change failed"}");
-				}
+				var results = await _packageReferenceService.ChangeAsync(changes);
+				anySucceeded = results.Any(r => r.Success);
+				failures.AddRange(results
+					.Where(r => r.Success is false)
+					.Select(r => $"{r.Change.PackageId} {r.Change.Version!.ToNormalizedString()} in {r.Change.Project.Name.Value}: {r.Error ?? "the change failed"}"));
 			}
 			finally
 			{

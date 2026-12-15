@@ -131,19 +131,18 @@ public partial class PackageDetailsProjectEntry : MarginContainer
 
 	private void RequestChange(bool remove)
 	{
-		if (BeginChange(remove, queued: false) is not { } change) return;
+		if (BeginChange(remove) is not { } change) return;
 		_ = Task.GodotRun(async () =>
 		{
-			var result = await RunChangeAsync(change);
+			var result = (await _packageReferenceService.ChangeAsync([change]))[0];
+			await this.InvokeAsync(() => EndChange(result));
 			if (result.Success && PackageReferencesChanged is { } changed) await changed();
 		});
 	}
 
-	public sealed record PendingChange(SharpIdeProjectModel Project, string PackageId, NuGetVersion? Version, bool Remove);
-
-	/// Shows the change as under way (or, when queued behind other projects' changes, as waiting), and returns what to change - null if it can't start.
-	/// Call on the UI thread, then <see cref="RunChangeAsync"/> off it.
-	public PendingChange? BeginChange(bool remove, bool queued)
+	/// Shows the change as under way, and returns what to change - null if it can't start. Call on the UI thread, then <see cref="EndChange"/> with how it went.
+	/// A caller changing several projects makes their changes together, and raises <see cref="PackageReferencesChanged"/> once they're done.
+	public PackageReferenceChange? BeginChange(bool remove)
 	{
 		if (_changing || PackageId is not { } packageId) return null;
 		var version = VersionSelectedInDetails;
@@ -151,43 +150,26 @@ public partial class PackageDetailsProjectEntry : MarginContainer
 
 		_changing = true;
 		_installedVersionLabel.RemoveThemeColorOverride(ThemeStringNames.FontColor);
-		_installedVersionLabel.Text = ChangeStatusText(remove, version, queued);
+		_installedVersionLabel.Text = remove ? "Removing..." : $"Installing {version!.ToNormalizedString()}...";
 		_installedVersionLabel.TooltipText = string.Empty;
 		DisplayRelevantButtons();
-		return new PendingChange(ProjectModel, packageId, version, remove);
+		return new PackageReferenceChange(ProjectModel, packageId, remove ? null : version);
 	}
 
-	/// Makes the change begun by <see cref="BeginChange"/>, showing how it went. Call off the UI thread.
-	/// Doesn't raise <see cref="PackageReferencesChanged"/> - a caller changing several projects raises it once they're all done.
-	public async Task<PackageReferenceChangeResult> RunChangeAsync(PendingChange change)
+	/// Shows how the change begun by <see cref="BeginChange"/> went. Call on the UI thread.
+	public void EndChange(PackageReferenceChangeResult result)
 	{
-		await this.InvokeAsync(() => _installedVersionLabel.Text = ChangeStatusText(change.Remove, change.Version, queued: false));
-		var result = change.Remove
-			? await _packageReferenceService.RemoveAsync(change.Project, change.PackageId)
-			: await _packageReferenceService.AddOrUpdateAsync(change.Project, change.PackageId, change.Version!);
-		await this.InvokeAsync(() =>
+		_changing = false;
+		if (result.Success)
 		{
-			_changing = false;
-			if (result.Success)
-			{
-				_installedVersionLabel.Text = string.Empty;
-			}
-			else
-			{
-				_installedVersionLabel.Text = "Failed";
-				_installedVersionLabel.AddThemeColorOverride(ThemeStringNames.FontColor, ErrorColor);
-				_installedVersionLabel.TooltipText = result.Errors.Count > 1 ? string.Join('\n', result.Errors) : result.Error ?? "The change failed";
-			}
-			DisplayRelevantButtons();
-		});
-		return result;
+			_installedVersionLabel.Text = string.Empty;
+		}
+		else
+		{
+			_installedVersionLabel.Text = "Failed";
+			_installedVersionLabel.AddThemeColorOverride(ThemeStringNames.FontColor, ErrorColor);
+			_installedVersionLabel.TooltipText = result.Errors.Count > 1 ? string.Join('\n', result.Errors) : result.Error ?? "The change failed";
+		}
+		DisplayRelevantButtons();
 	}
-
-	private static string ChangeStatusText(bool remove, NuGetVersion? version, bool queued) => (remove, queued) switch
-	{
-		(true, true) => "Waiting to remove...",
-		(true, false) => "Removing...",
-		(false, true) => $"Waiting to install {version!.ToNormalizedString()}...",
-		(false, false) => $"Installing {version!.ToNormalizedString()}..."
-	};
 }

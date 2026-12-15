@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using Microsoft.Build.Construction;
 using Microsoft.Build.Evaluation;
@@ -12,7 +13,9 @@ namespace SharpIDE.MsBuildHost;
 /// - without: the reference's Version, in whichever file sets it
 /// - a version written as a single property ($(SomeVersion)) has that property set where the evaluation last set it, so the packages sharing it move together
 /// The edits are made to a fresh, formatting-preserving load of each file, so everything else in the file is left as it was.
-/// Restore is what checks the package fits (NU1202 when it doesn't support a target framework, NU1605 for a downgrade...) - when it fails, the files are put back.
+/// A batch of changes is planned against the files as they are, written together, then checked by one restore of the solution -
+/// restore is what checks the packages fit (NU1202 when one doesn't support a target framework, NU1605 for a downgrade...).
+/// When it fails, the changes whose packages its errors name are put back and the rest restored again; when no package is named, the whole batch is put back.
 public sealed class PackageReferenceEditor(Func<string, CancellationToken, Task<(bool Success, List<string> Errors)>> restoreAsync)
 {
 	private const string PackageReferenceItemType = "PackageReference";
@@ -22,72 +25,148 @@ public sealed class PackageReferenceEditor(Func<string, CancellationToken, Task<
 
 	private readonly SemaphoreSlim _lock = new(1, 1);
 
-	public Task<PackageReferenceChangeResultDto> AddOrUpdateAsync(string projectFilePath, string packageId, string version, CancellationToken cancellationToken)
-		=> ChangeAsync(projectFilePath, evaluations => PlanAddOrUpdate(evaluations, projectFilePath, packageId, version), addedPackage: (packageId, version), cancellationToken);
-
-	public Task<PackageReferenceChangeResultDto> RemoveAsync(string projectFilePath, string packageId, CancellationToken cancellationToken)
-		=> ChangeAsync(projectFilePath, evaluations => PlanRemove(evaluations, projectFilePath, packageId), addedPackage: null, cancellationToken);
-
-	private async Task<PackageReferenceChangeResultDto> ChangeAsync(string projectFilePath, Func<ProjectEvaluations, Plan> plan, (string Id, string Version)? addedPackage, CancellationToken cancellationToken)
+	public async Task<PackageReferenceBatchResultDto> ChangeAsync(string solutionFilePath, IReadOnlyList<PackageReferenceChangeDto> changes, CancellationToken cancellationToken)
 	{
-		projectFilePath = Path.GetFullPath(projectFilePath);
+		solutionFilePath = Path.GetFullPath(solutionFilePath);
+		var batch = changes.Select(c => new PendingChange(c with { ProjectFilePath = Path.GetFullPath(c.ProjectFilePath) })).ToList();
 		await _lock.WaitAsync(cancellationToken).ConfigureAwait(false);
 		var originals = new Dictionary<string, byte[]>(PathComparer);
 		try
 		{
-			Plan changePlan;
-			try
+			PlanAll(batch);
+			var remaining = batch.Where(c => c.Outcome is null).ToList();
+			while (remaining.Count > 0)
 			{
-				using var evaluations = ProjectEvaluations.Load(projectFilePath);
-				changePlan = plan(evaluations);
-			}
-			catch (InvalidProjectFileException ex)
-			{
-				return Failed($"The project could not be evaluated: {ex.Message}");
-			}
-			if (changePlan.Refusal is not null) return Failed(changePlan.Refusal);
+				try
+				{
+					Apply(remaining.SelectMany(c => c.Plan!.Edits).ToList(), originals);
+				}
+				catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidProjectFileException or InvalidOperationException)
+				{
+					PutBack(originals);
+					foreach (var change in remaining) change.Fail($"The project files could not be written: {ex.Message}");
+					break;
+				}
 
-			try
-			{
-				Apply(changePlan.Edits, originals);
-			}
-			catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidProjectFileException or InvalidOperationException)
-			{
-				PutBack(originals);
-				return Failed($"The project files could not be written: {ex.Message}", originals);
-			}
+				var (restored, errors) = await restoreAsync(solutionFilePath, cancellationToken).ConfigureAwait(false);
+				if (restored)
+				{
+					// Analyzers, source generators, build tooling - kept out of the packages that reference the project, as NuGet does on install
+					var developmentDependencies = remaining
+						.Where(c => c.Plan!.AddsPackageReference && c.Change.Version is { } version && IsDevelopmentDependency(c.Change.ProjectFilePath, c.Change.PackageId, version))
+						.Select(c => new MarkDevelopmentDependency(c.Change.ProjectFilePath, c.Change.PackageId))
+						.ToList<Edit>();
+					if (developmentDependencies.Count > 0)
+					{
+						Apply(developmentDependencies, originals);
+						(restored, errors) = await restoreAsync(solutionFilePath, cancellationToken).ConfigureAwait(false);
+					}
+				}
+				if (restored)
+				{
+					foreach (var change in remaining) change.Succeed();
+					return Result(batch, originals);
+				}
 
-			var (restored, errors) = await restoreAsync(projectFilePath, cancellationToken).ConfigureAwait(false);
-			if (restored && changePlan.AddsPackageReference && addedPackage is { } added && IsDevelopmentDependency(projectFilePath, added.Id, added.Version))
-			{
-				// Analyzers, source generators, build tooling - kept out of the packages that reference this project, as NuGet does on install
-				Apply([new MarkDevelopmentDependency(projectFilePath, added.Id)], originals);
-				(restored, errors) = await restoreAsync(projectFilePath, cancellationToken).ConfigureAwait(false);
-			}
-			if (restored is false)
-			{
 				PutBack(originals);
-				// Put the assets file back in line with the restored project files
-				await restoreAsync(projectFilePath, CancellationToken.None).ConfigureAwait(false);
-				return new PackageReferenceChangeResultDto(false, errors.FirstOrDefault() ?? "Restore failed", originals.Keys.ToList(), errors);
+				var blamed = remaining.Where(c => errors.Any(e => NamesPackage(e, c.Change.PackageId))).ToList();
+				foreach (var change in blamed) change.Fail(errors.Where(e => NamesPackage(e, change.Change.PackageId)).ToList());
+				if (blamed.Count is 0)
+				{
+					// Nothing to pin it on - the whole batch goes
+					foreach (var change in remaining) change.Fail(errors);
+				}
+				// The rest are written again, from the files as they were
+				remaining = remaining.Where(c => c.Outcome is null).ToList();
 			}
-			return new PackageReferenceChangeResultDto(true, null, originals.Keys.ToList(), []);
+			// Everything was put back - bring the assets files back in line with the project files
+			if (originals.Count > 0) await restoreAsync(solutionFilePath, CancellationToken.None).ConfigureAwait(false);
+			return Result(batch, originals);
 		}
 		catch (OperationCanceledException)
 		{
 			PutBack(originals);
-			return Failed("Cancelled", originals);
+			foreach (var change in batch) change.Fail("Cancelled");
+			return Result(batch, originals);
 		}
 		catch (InvalidOperationException ex)
 		{
 			// e.g. BuildManager already has a build running
 			PutBack(originals);
-			return Failed(ex.Message, originals);
+			foreach (var change in batch) change.Fail(ex.Message);
+			return Result(batch, originals);
 		}
 		finally
 		{
 			_lock.Release();
 		}
+	}
+
+	/// Plans each change against an evaluation of its project, refusing any that can't be made, or whose edits clash with another change's (e.g. two packages sharing a $(Version) property, moved to different versions)
+	private static void PlanAll(List<PendingChange> batch)
+	{
+		var plannedEdits = new Dictionary<string, (Edit Edit, PendingChange Change)>(StringComparer.Ordinal);
+		foreach (var projectChanges in batch.GroupBy(c => c.Change.ProjectFilePath, PathComparer))
+		{
+			var projectFilePath = projectChanges.Key;
+			ProjectEvaluations evaluations;
+			try
+			{
+				evaluations = ProjectEvaluations.Load(projectFilePath);
+			}
+			catch (InvalidProjectFileException ex)
+			{
+				foreach (var change in projectChanges) change.Fail($"The project could not be evaluated: {ex.Message}");
+				continue;
+			}
+			using (evaluations)
+			{
+				var packageIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+				foreach (var change in projectChanges)
+				{
+					var (_, packageId, version) = change.Change;
+					if (packageIds.Add(packageId) is false)
+					{
+						change.Fail($"{packageId} is changed more than once in {Path.GetFileName(projectFilePath)}");
+						continue;
+					}
+					var plan = version is null ? PlanRemove(evaluations, projectFilePath, packageId) : PlanAddOrUpdate(evaluations, projectFilePath, packageId, version);
+					if (plan.Refusal is not null)
+					{
+						change.Fail(plan.Refusal);
+						continue;
+					}
+					var clash = plan.Edits
+						.Select(edit => plannedEdits.TryGetValue(edit.Target, out var planned) && planned.Edit != edit ? planned.Change : null)
+						.FirstOrDefault(c => c is not null);
+					if (clash is not null)
+					{
+						change.Fail($"{packageId} needs a change in {Path.GetFileName(plan.Edits.First(e => plannedEdits.ContainsKey(e.Target)).FilePath)} that clashes with {clash.Change.PackageId}'s - change them one at a time");
+						continue;
+					}
+					foreach (var edit in plan.Edits) plannedEdits.TryAdd(edit.Target, (edit, change));
+					change.Plan = plan;
+				}
+			}
+		}
+	}
+
+	/// Whether a restore error is about the package - its ID appearing whole, not as part of a longer one (Foo, not Foo.Bar)
+	private static bool NamesPackage(string error, string packageId)
+		=> Regex.IsMatch(error, $@"(?<![\w.-]){Regex.Escape(packageId)}(?![\w-]|\.\w)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+	private static PackageReferenceBatchResultDto Result(List<PendingChange> batch, Dictionary<string, byte[]> originals)
+		=> new(batch.Select(c => c.Outcome ?? c.Fail("The change was not made")).ToList(), originals.Keys.ToList());
+
+	private sealed class PendingChange(PackageReferenceChangeDto change)
+	{
+		public PackageReferenceChangeDto Change { get; } = change;
+		public Plan? Plan { get; set; }
+		public PackageReferenceChangeOutcomeDto? Outcome { get; private set; }
+
+		public void Succeed() => Outcome ??= new PackageReferenceChangeOutcomeDto(Change.ProjectFilePath, Change.PackageId, true, null, []);
+		public PackageReferenceChangeOutcomeDto Fail(string error) => Outcome ??= new PackageReferenceChangeOutcomeDto(Change.ProjectFilePath, Change.PackageId, false, error, []);
+		public PackageReferenceChangeOutcomeDto Fail(List<string> errors) => Outcome ??= new PackageReferenceChangeOutcomeDto(Change.ProjectFilePath, Change.PackageId, false, errors.FirstOrDefault() ?? "Restore failed", errors);
 	}
 
 	private static Plan PlanAddOrUpdate(ProjectEvaluations evaluations, string projectFilePath, string packageId, string version)
@@ -279,8 +358,6 @@ public sealed class PackageReferenceEditor(Func<string, CancellationToken, Task<
 
 	private static StringComparer PathComparer => OperatingSystem.IsWindows() || OperatingSystem.IsMacOS() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal;
 
-	private static PackageReferenceChangeResultDto Failed(string error, Dictionary<string, byte[]>? originals = null) => new(false, error, originals?.Keys.ToList() ?? [], []);
-
 	private sealed record Plan(IReadOnlyList<Edit> Edits, bool AddsPackageReference, string? Refusal)
 	{
 		public static Plan Of(IReadOnlyList<Edit> edits, bool addsPackageReference) => new(edits, addsPackageReference, null);
@@ -302,11 +379,15 @@ public sealed class PackageReferenceEditor(Func<string, CancellationToken, Task<
 
 	private abstract record Edit(string FilePath)
 	{
+		/// What the edit changes - two edits with the same target clash unless they are the same edit
+		public abstract string Target { get; }
 		public abstract void ApplyTo(ProjectRootElement root);
+		protected string FileKey => OperatingSystem.IsWindows() || OperatingSystem.IsMacOS() ? FilePath.ToUpperInvariant() : FilePath;
 	}
 
 	private sealed record SetMetadata(string FilePath, At Item, string Name, string Value) : Edit(FilePath)
 	{
+		public override string Target => $"{FileKey}|{Item}|{Name.ToUpperInvariant()}";
 		public override void ApplyTo(ProjectRootElement root)
 		{
 			var item = Item.Find<ProjectItemElement>(root);
@@ -323,11 +404,13 @@ public sealed class PackageReferenceEditor(Func<string, CancellationToken, Task<
 
 	private sealed record SetProperty(string FilePath, At Property, string Value) : Edit(FilePath)
 	{
+		public override string Target => $"{FileKey}|{Property}";
 		public override void ApplyTo(ProjectRootElement root) => Property.Find<ProjectPropertyElement>(root).Value = Value;
 	}
 
 	private sealed record AddItem(string FilePath, string ItemType, string Include, string? Version) : Edit(FilePath)
 	{
+		public override string Target => $"{FileKey}|{ItemType}|{Include.ToUpperInvariant()}";
 		public override void ApplyTo(ProjectRootElement root)
 		{
 			// Beside the file's other items of the type, else in an item group of its own
@@ -340,6 +423,7 @@ public sealed class PackageReferenceEditor(Func<string, CancellationToken, Task<
 
 	private sealed record RemoveItem(string FilePath, At Item) : Edit(FilePath)
 	{
+		public override string Target => $"{FileKey}|{Item}";
 		public override void ApplyTo(ProjectRootElement root)
 		{
 			var item = Item.Find<ProjectItemElement>(root);
@@ -352,6 +436,7 @@ public sealed class PackageReferenceEditor(Func<string, CancellationToken, Task<
 
 	private sealed record MarkDevelopmentDependency(string FilePath, string PackageId) : Edit(FilePath)
 	{
+		public override string Target => $"{FileKey}|DevelopmentDependency|{PackageId.ToUpperInvariant()}";
 		public override void ApplyTo(ProjectRootElement root)
 		{
 			var item = root.Items.LastOrDefault(i => i.ItemType == PackageReferenceItemType && string.Equals(i.Include.Trim(), PackageId, StringComparison.OrdinalIgnoreCase));

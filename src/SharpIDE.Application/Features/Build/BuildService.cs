@@ -28,6 +28,8 @@ public partial class BuildService(ILogger<BuildService> logger) : IDisposable
 	public PipeReader? BuildLogPipeReader { get; private set; }
 
 	private CancellationTokenSource? _cancellationTokenSource;
+	/// One build at a time - the build host's BuildManager runs one
+	private readonly SemaphoreSlim _buildLock = new(1, 1);
 	private IRpcBuildService? _rpcBuildService;
 
 	public async Task<SharpIdeBuildResult> MsBuildAsync(string solutionOrProjectFilePath, BuildType buildType = BuildType.Build, BuildStartedFlags buildStartedFlags = BuildStartedFlags.UserFacing, CancellationToken cancellationToken = default)
@@ -54,29 +56,39 @@ public partial class BuildService(ILogger<BuildService> logger) : IDisposable
 		return (MapResult(result.BuildResult), result.Properties);
 	}
 
-	/// A package reference change writes project files then restores - run as a build, so it never overlaps one, and its restore output goes to the build panel
-	internal Task<PackageReferenceChangeResultDto> ChangePackageReferenceAsync(Func<IRpcBuildService, CancellationToken, Task<PackageReferenceChangeResultDto>> change, CancellationToken cancellationToken = default)
-		=> RunBuildAsync(change, BuildStartedFlags.Internal, cancellationToken);
+	/// Package reference changes write project files then restore the solution - run as a build, so they never overlap one, and their restore output goes to the build panel
+	internal Task<PackageReferenceBatchResultDto> ChangePackageReferencesAsync(string solutionFilePath, List<PackageReferenceChangeDto> changes, CancellationToken cancellationToken = default)
+		=> RunBuildAsync((rpc, ct) => rpc.ChangePackageReferencesAsync(solutionFilePath, changes, ct), BuildStartedFlags.Internal, cancellationToken);
 
+	/// A build the user starts is refused while another runs. An internal one (a reload's restore, a package change...) waits its turn instead -
+	/// e.g. the restore the file watcher starts after a package change wrote the project files mustn't make the next package change fail
 	private async Task<T> RunBuildAsync<T>(Func<IRpcBuildService, CancellationToken, Task<T>> build, BuildStartedFlags buildStartedFlags, CancellationToken cancellationToken)
 	{
 		var rpcBuildService = await GetRpcAsync(cancellationToken);
-		if (_cancellationTokenSource is not null) throw new InvalidOperationException("A build is already in progress.");
-		_cancellationTokenSource = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-		using var _ = SharpIdeOtel.Source.StartActivity($"{nameof(BuildService)}.{nameof(RunBuildAsync)}");
-
-		BuildStarted.InvokeParallelFireAndForget(buildStartedFlags);
-		var timer = Stopwatch.StartNew();
+		if (buildStartedFlags is BuildStartedFlags.Internal) await _buildLock.WaitAsync(cancellationToken).ConfigureAwait(false);
+		else if (await _buildLock.WaitAsync(0, cancellationToken).ConfigureAwait(false) is false) throw new InvalidOperationException("A build is already in progress.");
 		try
 		{
-			return await build(rpcBuildService, _cancellationTokenSource.Token).ConfigureAwait(false);
+			_cancellationTokenSource = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+			using var _ = SharpIdeOtel.Source.StartActivity($"{nameof(BuildService)}.{nameof(RunBuildAsync)}");
+
+			BuildStarted.InvokeParallelFireAndForget(buildStartedFlags);
+			var timer = Stopwatch.StartNew();
+			try
+			{
+				return await build(rpcBuildService, _cancellationTokenSource.Token).ConfigureAwait(false);
+			}
+			finally
+			{
+				timer.Stop();
+				_cancellationTokenSource = null;
+				BuildFinished.InvokeParallelFireAndForget();
+				_logger.LogInformation("Build finished in {ElapsedMilliseconds}ms", timer.ElapsedMilliseconds);
+			}
 		}
 		finally
 		{
-			timer.Stop();
-			_cancellationTokenSource = null;
-			BuildFinished.InvokeParallelFireAndForget();
-			_logger.LogInformation("Build finished in {ElapsedMilliseconds}ms", timer.ElapsedMilliseconds);
+			_buildLock.Release();
 		}
 	}
 
