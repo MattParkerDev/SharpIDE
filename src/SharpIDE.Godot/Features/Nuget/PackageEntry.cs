@@ -96,7 +96,7 @@ public partial class PackageEntry : MarginContainer
 		_sourceNamesContainer.QueueFreeChildren();
 		// No source returned the package (unreachable, or it isn't on any enabled source)
 		if (PackageResult.PackageFromSources.Count is 0) return;
-		var latestVersion = PackageResult.PackageFromSources.Max(p => p.GetLatestVersion(IncludePrerelease))!;
+		var latestVersion = PackageResult.GetLatestVersion(IncludePrerelease)!;
 		if (installedPackagedInfo?.ProjectPackageReferences.TrueForAll(s => s.InstalledVersion != latestVersion) is true)
 		{
 			_latestVersionLabel.Text = latestVersion.ToNormalizedString();

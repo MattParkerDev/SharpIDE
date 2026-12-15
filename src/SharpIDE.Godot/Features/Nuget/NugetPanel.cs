@@ -358,8 +358,7 @@ public partial class NugetPanel : Control
 	/// Each project reference to move to the latest version any source has - a prerelease only when prereleases are included
 	private List<(SharpIdeProjectModel Project, NuGetVersion Version)> GetUpdates(IdePackageResult packageResult)
 	{
-		if (packageResult.InstalledNugetPackageInfo is not { } installedInfo || packageResult.PackageFromSources.Count is 0) return [];
-		var latestVersion = packageResult.PackageFromSources.Max(s => s.GetLatestVersion(_includePrerelease))!;
+		if (packageResult.InstalledNugetPackageInfo is not { } installedInfo || packageResult.GetLatestVersion(_includePrerelease) is not { } latestVersion) return [];
 		return installedInfo.ProjectPackageReferences
 			.Where(r => r is { IsTopLevel: true, IsAutoReferenced: false } && r.InstalledVersion < latestVersion)
 			.Select(r => (r.Project, latestVersion))

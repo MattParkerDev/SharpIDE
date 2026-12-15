@@ -13,7 +13,17 @@ using SharpIDE.Application.Features.Evaluation;
 namespace SharpIDE.Application.Features.Nuget;
 
 public record InstalledNugetPackageInfo(bool IsPrimarilyTransitive, List<ProjectPackageReference> ProjectPackageReferences);
-public record IdePackageResult(string PackageId, List<IdePackageFromSourceResult> PackageFromSources, InstalledNugetPackageInfo? InstalledNugetPackageInfo);
+public record IdePackageResult(string PackageId, List<IdePackageFromSourceResult> PackageFromSources, InstalledNugetPackageInfo? InstalledNugetPackageInfo)
+{
+	/// The latest version any source has. Without prereleases, the latest stable any source has - a source with only prereleases (e.g. a nightly feed)
+	/// doesn't win with one - and a prerelease only when no source has a stable version. Null when no source has the package
+	public NuGetVersion? GetLatestVersion(bool includePrerelease)
+	{
+		var latest = PackageFromSources.Select(s => s.GetLatestVersion(includePrerelease)).Max();
+		if (includePrerelease || latest is not { IsPrerelease: true }) return latest;
+		return PackageFromSources.Select(s => s.GetLatestVersion(false)).Where(v => v.IsPrerelease is false).Max() ?? latest;
+	}
+}
 /// The source's latest stable version's metadata (or latest prerelease's, if it only has prereleases), and its latest prerelease version if that's newer -
 /// so the prerelease toggle is applied in memory, without asking the source again
 public record struct IdePackageFromSourceResult(IPackageSearchMetadata PackageSearchMetadata, PackageSource Source, NuGetVersion? LatestPrereleaseVersion = null)
