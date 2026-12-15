@@ -33,6 +33,9 @@ public static class SharpIdeClassifier
 		// Spans are sorted by start only, so additive spans may come before or after the span they decorate
 		classifiedSpans.Sort(static (a, b) => a.TextSpan.CompareTo(b.TextSpan));
 
+		// Spans that only have additive classifications, e.g. the name in an [Obsolete] declaration, see below
+		List<(TextSpan TextSpan, SharpIdeClassificationModifiers Modifiers)>? modifierOnlySpans = null;
+
 		var index = 0;
 		while (index < classifiedSpans.Count)
 		{
@@ -50,18 +53,65 @@ public static class SharpIdeClassifier
 					continue;
 				}
 
-				classification = SharpIdeClassifications.FromName(classificationTypeName);
-				if (classification is SharpIdeClassification.Unknown && _reportedUnknownClassifications.TryAdd(classificationTypeName, 0))
-				{
-					logger?.LogWarning("Unhandled classification type '{ClassificationType}'", classificationTypeName);
-				}
+				classification = GetClassification(classificationTypeName, logger);
 			}
 
-			if (textSpan.IsEmpty || classification is SharpIdeClassification.Text) continue;
+			if (textSpan.IsEmpty) continue;
+			if (classification is SharpIdeClassification.Text)
+			{
+				if (modifiers is not SharpIdeClassificationModifiers.None) (modifierOnlySpans ??= []).Add((textSpan, modifiers));
+				continue;
+			}
 			result.Add(new SharpIdeClassifiedTextSpan(textSpan, classification, modifiers));
 		}
 
+		if (modifierOnlySpans is not null)
+		{
+			await AddSyntacticClassificationsForModifierOnlySpansAsync(document, modifierOnlySpans, result, logger, cancellationToken);
+		}
+
 		return result;
+	}
+
+	/// <summary>
+	/// Works around ClassifierHelper's merge, where a semantic span replaces any syntactic span it overlaps, even when the semantic span is additive.
+	/// Declaration names (e.g. of a class or method) are classified syntactically, so when the semantic classifier adds 'obsolete symbol' to one,
+	/// its 'class name'/'method name' is lost and only the additive classification remains. This restores the syntactic classification for such spans.
+	/// </summary>
+	private static async Task AddSyntacticClassificationsForModifierOnlySpansAsync(Document document, List<(TextSpan TextSpan, SharpIdeClassificationModifiers Modifiers)> modifierOnlySpans, List<SharpIdeClassifiedTextSpan> result, ILogger? logger, CancellationToken cancellationToken)
+	{
+		var classificationService = document.Project.Services.GetService<IClassificationService>();
+		if (classificationService is null) return;
+
+		using var _ = Classifier.GetPooledList(out var syntacticSpans);
+		await classificationService.AddSyntacticClassificationsAsync(document, modifierOnlySpans.Select(s => s.TextSpan).ToImmutableArray(), syntacticSpans, cancellationToken);
+
+		var modifiersBySpan = modifierOnlySpans.ToDictionary(s => s.TextSpan, s => s.Modifiers);
+		var added = false;
+		foreach (var syntacticSpan in syntacticSpans)
+		{
+			if (modifiersBySpan.TryGetValue(syntacticSpan.TextSpan, out var modifiers) is false) continue;
+			if (SharpIdeClassifications.TryGetModifier(syntacticSpan.ClassificationType, out var _)) continue;
+
+			var classification = GetClassification(syntacticSpan.ClassificationType, logger);
+			if (classification is SharpIdeClassification.Text) continue;
+
+			result.Add(new SharpIdeClassifiedTextSpan(syntacticSpan.TextSpan, classification, modifiers));
+			modifiersBySpan.Remove(syntacticSpan.TextSpan);
+			added = true;
+		}
+
+		if (added) result.Sort(static (a, b) => a.TextSpan.CompareTo(b.TextSpan));
+	}
+
+	private static SharpIdeClassification GetClassification(string classificationTypeName, ILogger? logger)
+	{
+		var classification = SharpIdeClassifications.FromName(classificationTypeName);
+		if (classification is SharpIdeClassification.Unknown && _reportedUnknownClassifications.TryAdd(classificationTypeName, 0))
+		{
+			logger?.LogWarning("Unhandled classification type '{ClassificationType}'", classificationTypeName);
+		}
+		return classification;
 	}
 
 	/// <summary>
