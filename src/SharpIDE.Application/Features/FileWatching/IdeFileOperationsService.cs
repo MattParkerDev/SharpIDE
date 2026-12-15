@@ -43,6 +43,8 @@ public class IdeFileOperationsService(SharpIdeRootFolderModificationService root
 	public async Task CopyDirectory(SharpIdeFolder destinationParentFolder, string sourceDirectoryPath, string newDirectoryName)
 	{
 		var newDirectoryPath = Path.Combine(destinationParentFolder.ChildNodeBasePath, newDirectoryName);
+		if (PathComparison.IsSameOrUnder(newDirectoryPath, sourceDirectoryPath))
+			throw new InvalidOperationException("Cannot copy a folder into itself or its descendants.");
 		using var _ = await _fileSystemLock.Lock.LockAsync();
 		await using var __ = _fileChangedService.BeginBatch(); // One workspace change for all the files in the folder
 		CopyAll(new DirectoryInfo(sourceDirectoryPath), new DirectoryInfo(newDirectoryPath));
