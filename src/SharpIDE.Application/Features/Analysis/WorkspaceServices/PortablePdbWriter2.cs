@@ -113,10 +113,8 @@ namespace SharpIDE.Application.Features.Analysis.WorkspaceServices
 			string BuildFileNameFromTypeName(TypeDefinitionHandle handle)
 			{
 				var typeName = handle.GetFullTypeName(reader).TopLevelTypeName;
-				string ns = settings.UseNestedDirectoriesForNamespaces
-					? WholeProjectDecompiler.CleanUpPath(typeName.Namespace)
-					: WholeProjectDecompiler.CleanUpDirectoryName(typeName.Namespace);
-				return Path.Combine(sourceFilePrefix, ns, WholeProjectDecompiler.CleanUpFileName(typeName.Name, ".cs"));
+				return Path.Combine(sourceFilePrefix, WholeProjectDecompiler.GetProjectFileNameForType(
+					typeName.Namespace, typeName.Name, ".cs", settings.UseNestedDirectoriesForNamespaces));
 			}
 
 			var sourceFiles = reader.GetTopLevelTypeDefinitions().Where(t => IncludeTypeWhenGeneratingPdb(file, t, settings)).GroupBy(BuildFileNameFromTypeName).ToList();
@@ -306,7 +304,7 @@ namespace SharpIDE.Application.Features.Analysis.WorkspaceServices
 				if (debugDir is not null)
 				{
 					var portable = file.Reader.ReadCodeViewDebugDirectoryData(debugDir.Value);
-					Debug.Assert(!portable.Path.EndsWith(".ni.pdb"));
+					Debug.Assert(!portable.Path.EndsWith(".ni.pdb", StringComparison.Ordinal));
 					pdbId = new BlobContentId(portable.Guid, debugDir.Value.Stamp);
 				}
 				else throw new InvalidOperationException("Dll did not contain a CodeView entry, unable to determine PdbId. Are you trying to decompile a Publicized assembly?");
