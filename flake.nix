@@ -35,12 +35,17 @@
 
   outputs =
     { self, nixpkgs }:
-    nixpkgs.lib.genAttrs
-      [
+    let
+      systems = [
         "x86_64-linux"
         "aarch64-linux"
-      ]
-      (
+      ];
+
+      forAllSystems = nixpkgs.lib.genAttrs systems;
+
+      # Build the system-specific values once, then expose them under the
+      # standard flake output namespaces (devShells and packages).
+      perSystem = forAllSystems (
         system:
         let
           pkgs = import nixpkgs { inherit system; };
@@ -149,4 +154,9 @@
           };
         }
       );
+    in
+    {
+      devShells = nixpkgs.lib.mapAttrs (_: systemOutputs: systemOutputs.devShells) perSystem;
+      packages = nixpkgs.lib.mapAttrs (_: systemOutputs: systemOutputs.packages) perSystem;
+    };
 }
