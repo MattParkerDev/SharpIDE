@@ -31,10 +31,18 @@
   inputs = {
     # Pinned to a nixpkgs master revision carrying godot_4_8(-mono) and the .NET 11 SDK
     nixpkgs.url = "github:NixOS/nixpkgs/cedfe51f8955fc67efb9626810b7e0f79a49ad1b";
+    aspire = {
+      url = "github:microsoft/aspire/v13.6.5";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
-    { self, nixpkgs }:
+    {
+      self,
+      nixpkgs,
+      aspire,
+    }:
     let
       systems = [
         "x86_64-linux"
@@ -57,6 +65,7 @@
           godot =
             pkgs.runCommand "godot"
               {
+                nativeBuildInputs = [ pkgs.makeWrapper ];
                 meta = {
                   mainProgram = "godot";
                   inherit (godot-mono.meta) description homepage license;
@@ -64,7 +73,9 @@
               }
               ''
                 mkdir -p "$out/bin"
-                ln -s "${godot-mono}/bin/godot-mono" "$out/bin/godot"
+                makeWrapper "${godot-mono}/bin/godot-mono" "$out/bin/godot" \
+                  --set DOTNET_ROOT "${dotnet-sdk}/share/dotnet" \
+                  --prefix PATH:"${dotnet-sdk}/bin"
               '';
 
           # --- Godot editor shell (default) --------------------------------------
@@ -74,6 +85,7 @@
             packages = [
               godot
               dotnet-sdk
+              aspire.packages.${system}.aspire-cli
             ];
 
             # Godot resolves export templates via
