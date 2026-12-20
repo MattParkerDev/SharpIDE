@@ -50,117 +50,115 @@
       ];
 
       forAllSystems = nixpkgs.lib.genAttrs systems;
-
-      # Build the system-specific values once, then expose them under the
-      # standard flake output namespaces (devShells and packages).
       perSystem = forAllSystems (
         system:
         let
           pkgs = import nixpkgs { inherit system; };
-
           dotnet-sdk = pkgs.dotnet-sdk_11;
           godot-mono = pkgs.godot_4_8-mono.override { useDotnetFromEnv = true; };
           godot-export-templates = godot-mono.export-templates-bin;
 
-          godot =
-            pkgs.runCommand "godot"
-              {
-                nativeBuildInputs = [ pkgs.makeWrapper ];
-                meta = {
-                  mainProgram = "godot";
-                  inherit (godot-mono.meta) description homepage license;
-                };
-              }
-              ''
-                mkdir -p "$out/bin"
-                makeWrapper "${godot-mono}/bin/godot-mono" "$out/bin/godot" \
-                  --set DOTNET_ROOT "${dotnet-sdk}/share/dotnet" \
-                  --prefix PATH:"${dotnet-sdk}/bin"
+          godot = {
+            package =
+              pkgs.runCommand "godot"
+                {
+                  nativeBuildInputs = [ pkgs.makeWrapper ];
+                  meta = {
+                    mainProgram = "godot";
+                    inherit (godot-mono.meta) description homepage license;
+                  };
+                }
+                ''
+                  mkdir -p "$out/bin"
+                  makeWrapper "${godot-mono}/bin/godot-mono" "$out/bin/godot" \
+                    --set DOTNET_ROOT "${dotnet-sdk}/share/dotnet" \
+                    --prefix PATH:"${dotnet-sdk}/bin"
+                '';
+
+            shell = pkgs.mkShell {
+              name = "sharpide-godot";
+
+              packages = [
+                godot
+                dotnet-sdk
+                aspire.packages.${system}.aspire-cli
+              ];
+
+              # Godot resolves export templates via
+              # $XDG_DATA_HOME/godot/export_templates/<full-version>/
+              # Symlinking the whole templates dir (the pattern nixpkgs' godot
+              # tests use) picks up the exact version subdir ("4.8.stable.mono")
+              # without hardcoding it. XDG dirs live inside the checkout so
+              # nothing leaks into the user's real HOME.
+              shellHook = ''
+                export XDG_DATA_HOME="$PWD/.godot-data"
+                export XDG_CONFIG_HOME="$PWD/.godot-config"
+                export XDG_CACHE_HOME="$PWD/.godot-cache"
+                mkdir -p "$XDG_DATA_HOME/godot"
+                ln -sfn "${godot-export-templates}/share/godot/export_templates" \
+                  "$XDG_DATA_HOME/godot/export_templates"
+
+                export DOTNET_CLI_TELEMETRY_OPTOUT=1
+                export DOTNET_NOLOGO=1
+                export DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
+                export DOTNET_ROOT="${dotnet-sdk}/share/dotnet"
+
+                echo "SharpIDE dev shell: Godot 4.8 mono + .NET $(dotnet --version)"
+                echo "  godot --version   # editor is on PATH"
+                echo "  godot src/SharpIDE.Godot/project.godot   # open the IDE project"
+                echo "  godot --headless --export-release Linux --project src/SharpIDE.Godot/project.godot"
               '';
-
-          # --- Godot editor shell (default) --------------------------------------
-          godotShell = pkgs.mkShell {
-            name = "sharpide-godot";
-
-            packages = [
-              godot
-              dotnet-sdk
-              aspire.packages.${system}.aspire-cli
-            ];
-
-            # Godot resolves export templates via
-            # $XDG_DATA_HOME/godot/export_templates/<full-version>/
-            # Symlinking the whole templates dir (the pattern nixpkgs' godot
-            # tests use) picks up the exact version subdir ("4.8.stable.mono")
-            # without hardcoding it. XDG dirs live inside the checkout so
-            # nothing leaks into the user's real HOME.
-            shellHook = ''
-              export XDG_DATA_HOME="$PWD/.godot-data"
-              export XDG_CONFIG_HOME="$PWD/.godot-config"
-              export XDG_CACHE_HOME="$PWD/.godot-cache"
-              mkdir -p "$XDG_DATA_HOME/godot"
-              ln -sfn "${godot-export-templates}/share/godot/export_templates" \
-                "$XDG_DATA_HOME/godot/export_templates"
-
-              export DOTNET_CLI_TELEMETRY_OPTOUT=1
-              export DOTNET_NOLOGO=1
-              export DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
-              export DOTNET_ROOT="${dotnet-sdk}/share/dotnet"
-
-              echo "SharpIDE dev shell: Godot 4.8 mono + .NET $(dotnet --version)"
-              echo "  godot --version   # editor is on PATH"
-              echo "  godot src/SharpIDE.Godot/project.godot   # open the IDE project"
-              echo "  godot --headless --export-release Linux --project src/SharpIDE.Godot/project.godot"
-            '';
+            };
           };
 
-          # --- Photino (WebKitGTK) shell -----------------------------------------
-          photinoShell = pkgs.mkShell {
-            name = "sharpide-photino";
+          photino = {
+            shell = pkgs.mkShell {
+              name = "sharpide-photino";
 
-            packages = [
-              dotnet-sdk
-              pkgs.gtk3
-              pkgs.webkitgtk_4_1
-              pkgs.libnotify
-              pkgs.glib
-              pkgs.glib-networking
-              pkgs.gsettings-desktop-schemas
-              pkgs.pkg-config
-            ];
+              packages = [
+                dotnet-sdk
+                pkgs.gtk3
+                pkgs.webkitgtk_4_1
+                pkgs.libnotify
+                pkgs.glib
+                pkgs.glib-networking
+                pkgs.gsettings-desktop-schemas
+                pkgs.pkg-config
+              ];
 
-            DOTNET_ROOT = "${dotnet-sdk}/share/dotnet";
+              DOTNET_ROOT = "${dotnet-sdk}/share/dotnet";
 
-            shellHook = ''
-              export DOTNET_CLI_TELEMETRY_OPTOUT=1
-              export DOTNET_NOLOGO=1
-              export DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
-              export GIO_EXTRA_MODULES="${pkgs.glib-networking}/lib/gio/modules"
-              export XDG_DATA_DIRS="${pkgs.gsettings-desktop-schemas}/share:$XDG_DATA_DIRS"
-              export LD_LIBRARY_PATH="${
-                pkgs.lib.makeLibraryPath [
-                  pkgs.gtk3
-                  pkgs.webkitgtk_4_1
-                  pkgs.libnotify
-                ]
-              }''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-              echo "SharpIDE Photino dev shell: .NET $(dotnet --version) + WebKitGTK"
-              echo "  dotnet publish ./src/SharpIDE.Photino/SharpIDE.Photino.csproj -c Release"
-            '';
+              shellHook = ''
+                export DOTNET_CLI_TELEMETRY_OPTOUT=1
+                export DOTNET_NOLOGO=1
+                export DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
+                export GIO_EXTRA_MODULES="${pkgs.glib-networking}/lib/gio/modules"
+                export XDG_DATA_DIRS="${pkgs.gsettings-desktop-schemas}/share:$XDG_DATA_DIRS"
+                export LD_LIBRARY_PATH="${
+                  pkgs.lib.makeLibraryPath [
+                    pkgs.gtk3
+                    pkgs.webkitgtk_4_1
+                    pkgs.libnotify
+                  ]
+                }''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+                echo "SharpIDE Photino dev shell: .NET $(dotnet --version) + WebKitGTK"
+                echo "  dotnet publish ./src/SharpIDE.Photino/SharpIDE.Photino.csproj -c Release"
+              '';
+            };
           };
         in
         {
           devShells = {
-            default = godotShell;
-            godot = godotShell;
-            photino = photinoShell;
+            default = godot.shell;
+            godot = godot.shell;
+            photino = photino.shell;
           };
 
           # Reusable from other flakes / CI:
           # nix shell .#dotnet-sdk  |  nix run .#godot
           packages = {
-            inherit dotnet-sdk;
-            inherit godot;
+            dotnet-sdk = dotnet-sdk;
+            godot = godot.package;
             godot-mono = godot-mono;
             godot-export-templates = godot-export-templates;
           };
