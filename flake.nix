@@ -72,7 +72,7 @@
                   mkdir -p "$out/bin"
                   makeWrapper "${godot-mono}/bin/godot-mono" "$out/bin/godot" \
                     --set DOTNET_ROOT "${dotnet-sdk}/share/dotnet" \
-                    --prefix PATH:"${dotnet-sdk}/bin"
+                    --prefix PATH : "${dotnet-sdk}/bin"
                 '';
 
             shell = pkgs.mkShell {
