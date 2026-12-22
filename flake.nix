@@ -81,7 +81,6 @@
               packages = [
                 godot
                 dotnet-sdk
-                aspire.packages.${system}.aspire-cli
               ];
 
               # Godot resolves export templates via
