@@ -1,5 +1,26 @@
 {
   "nodes": {
+    "aspire": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794251022,
+        "narHash": "sha256-vm5sQxys/KB1cEhuCvQfopl6Qxui9si0buXbt9E7wbA=",
+        "owner": "microsoft",
+        "repo": "aspire",
+        "rev": "b33d222049f1ecc3bc7257ec07b622fe550b2580",
+        "type": "github"
+      },
+      "original": {
+        "owner": "microsoft",
+        "ref": "v13.6.5",
+        "repo": "aspire",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1797518961,
@@ -18,6 +39,7 @@
     },
     "root": {
       "inputs": {
+        "aspire": "aspire",
         "nixpkgs": "nixpkgs"
       }
     }
