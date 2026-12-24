@@ -176,11 +176,41 @@
                 pkgs.autoPatchelfHook
               ];
 
-              buildInputs = pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
-                pkgs.stdenv.cc.cc.lib
-                pkgs.libgcc
-                pkgs.lttng-ust_2_12
-              ];
+              buildInputs = pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux (
+                with pkgs;
+                [
+                  stdenv.cc.cc.lib
+                  libgcc
+                  lttng-ust_2_12
+                  dbus
+                  udev
+                ]
+              );
+
+              runtimeDependencies = pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux (
+                map pkgs.lib.getLib (
+                  with pkgs;
+                  [
+                    alsa-lib
+                    dbus
+                    fontconfig
+                    libGL
+                    libpulseaudio
+                    libx11
+                    libxcursor
+                    libxext
+                    libxfixes
+                    libxi
+                    libxinerama
+                    libxkbcommon
+                    libxrandr
+                    libxrender
+                    udev
+                    vulkan-loader
+                    wayland
+                  ]
+                )
+              );
 
               postBuild = ''
                 runHook preGodotExport
