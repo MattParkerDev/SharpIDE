@@ -54,7 +54,10 @@
         system:
         let
           pkgs = import nixpkgs { inherit system; };
+
           dotnet-sdk = pkgs.dotnet-sdk_11;
+          dotnet-runtime = pkgs.dotnet-runtime_11;
+
           godot-mono = pkgs.godot_4_8-mono.override { useDotnetFromEnv = true; };
           godot-export-templates = godot-mono.export-templates-bin;
 
@@ -145,6 +148,86 @@
               '';
             };
           };
+
+          sharpide = rec {
+            version = "0.1.37";
+
+            godot = pkgs.buildDotnetModule {
+              pname = "sharpide";
+              inherit version;
+
+              src = ./.;
+              projectFile = "src/SharpIDE.Godot/SharpIDE.Godot.csproj";
+              nugetDeps = ./nuget.json;
+
+              inherit dotnet-sdk;
+              dotnet-runtime = null;
+
+              runtimeId = if pkgs.stdenv.hostPlatform.isAarch64 then "linux-arm64" else "linux-x64";
+
+              # No dotnet publish: the Godot export *is* the packaging step.
+              dontPublish = true;
+
+              nativeBuildInputs = [
+                godot-mono
+                pkgs.makeWrapper
+              ]
+              ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+                pkgs.autoPatchelfHook
+              ];
+
+              buildInputs = pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+                pkgs.stdenv.cc.cc.lib
+                pkgs.libgcc
+                pkgs.lttng-ust_2_12
+              ];
+
+              postBuild = ''
+                runHook preGodotExport
+
+                export HOME="$PWD/.godot-home"
+                export XDG_DATA_HOME="$HOME/data"
+                export XDG_CONFIG_HOME="$HOME/config"
+                export XDG_CACHE_HOME="$HOME/cache"
+                mkdir -p "$XDG_DATA_HOME/godot" "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME"
+                ln -sfn "${godot-export-templates}/share/godot/export_templates" \
+                  "$XDG_DATA_HOME/godot/export_templates"
+
+                mkdir -p artifacts/publish-godot/linux
+                godot-mono --headless --export-release Linux \
+                  --project src/SharpIDE.Godot/project.godot
+
+                runHook postGodotExport
+              '';
+
+              installPhase = ''
+                runHook preInstall
+
+                exportDir="$out/share/SharpIDE"
+                mkdir -p "$exportDir" "$out/bin"
+                cp -r artifacts/publish-godot/linux/. "$exportDir"/
+                mv "$exportDir"/SharpIDE.x86_64 "$exportDir"/sharpide
+                chmod +x "$exportDir"/sharpide
+
+                makeWrapper "$exportDir"/sharpide "$out/bin/sharpide"
+
+                runHook postInstall
+              '';
+
+              # buildDotnetModule would wrap dotnet DLLs in $out/bin; the
+              # Godot export is a native binary, so fixup only needs
+              # autoPatchelf on the shipped .so files (skip DOTNET_ROOT wrap).
+              dontDotnetFixup = true;
+
+              meta = {
+                description = "A modern, cross platform & open source IDE for .NET (Godot shell)";
+                homepage = "https://github.com/MattParkerDev/SharpIDE";
+                license = pkgs.lib.licenses.mit;
+                mainProgram = "sharpide";
+                platforms = [ "x86_64-linux" ];
+              };
+            };
+          };
         in
         {
           devShells = {
@@ -160,6 +243,8 @@
             godot = godot.package;
             godot-mono = godot-mono;
             godot-export-templates = godot-export-templates;
+
+            sharpide-godot = sharpide.godot;
           };
         }
       );

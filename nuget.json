@@ -1,0 +1,989 @@
+[
+  {
+    "pname": "ardalis.guardclauses",
+    "version": "5.0.0",
+    "hash": "sha256-jQOXJzEIRzPVEFTcbdCNj450hbpSTrIbYSi5m2Q5MEo="
+  },
+  {
+    "pname": "asyncreadprocess",
+    "version": "1.3.1",
+    "hash": "sha256-kRcEF39zogEKOu3m/xpu8gl3IJjWWU19ZT8JR12KRhQ="
+  },
+  {
+    "pname": "godot.net.sdk",
+    "version": "4.8.0",
+    "hash": "sha256-hV4WRthzCoVv0Ow9X2RFnc2lTGb9Wy2+fLrRf1Z6Kow="
+  },
+  {
+    "pname": "godot.sourcegenerators",
+    "version": "4.8.0",
+    "hash": "sha256-GNIjRnkiHPNhlj6gzzC9FsjjZEa1YAJR+YhYwTcnl2s="
+  },
+  {
+    "pname": "godotsharp",
+    "version": "4.8.0",
+    "hash": "sha256-/2MuqI9VXqa9diMgoAqI0BLBkRRVEKq3fWtRqvCvOWA="
+  },
+  {
+    "pname": "godotsharpeditor",
+    "version": "4.8.0",
+    "hash": "sha256-qPEhI8UD4LhZ43dIjeg9UVVnXZpSJtsMayQ0b8HAHXk="
+  },
+  {
+    "pname": "humanizer.core",
+    "version": "2.14.1",
+    "hash": "sha256-EXvojddPu+9JKgOG9NSQgUTfWq1RpOYw7adxDPKDJ6o="
+  },
+  {
+    "pname": "icordebugsharp",
+    "version": "0.1.10",
+    "hash": "sha256-3P9UI0zqDYFADmrMi2UjqXO0YOmnL/4Hku4wMjBvXww="
+  },
+  {
+    "pname": "icsharpcode.decompiler",
+    "version": "11.3.0.10298",
+    "hash": "sha256-FVn1ztxIMEj9Zjra/2LYAH//26n6QsIWmSPkkEcZgSU="
+  },
+  {
+    "pname": "krafs.publicizer",
+    "version": "2.3.2",
+    "hash": "sha256-lhzhE94FXxwv17KyjbWvwrCAxok5gafB+8Kymr92hCY="
+  },
+  {
+    "pname": "libgit2sharp",
+    "version": "0.32.0",
+    "hash": "sha256-FuReHhQx6b3WnqPWnid56lo69+tq5z6Gj+Rw8uTDrz4="
+  },
+  {
+    "pname": "libgit2sharp.nativebinaries",
+    "version": "2.0.324",
+    "hash": "sha256-x7sO2IPcDtYw2kGgX42XzF9tc6bn1Q2zon1UQ7ymv34="
+  },
+  {
+    "pname": "messagepack",
+    "version": "2.5.307",
+    "hash": "sha256-W/MlivSOR1+UDfWlP9xzXUCg5FUw/1RrGyyOoXzSCQk="
+  },
+  {
+    "pname": "messagepack.annotations",
+    "version": "2.5.302",
+    "hash": "sha256-4RIgRR1NctocYHAqzVqjEG/Xw/qNev/d4erkUNQHVbI="
+  },
+  {
+    "pname": "messagepack.annotations",
+    "version": "2.5.307",
+    "hash": "sha256-OVN3SBUtP/RAyzl5wNolZea6cwSRWtGnrk3KZ48xKNw="
+  },
+  {
+    "pname": "messagepackanalyzer",
+    "version": "2.5.124",
+    "hash": "sha256-443+eq8oiDDCpa5vSjP/WLO6eE97qWcLMjhwREU8EHk="
+  },
+  {
+    "pname": "microsoft.aspnetcore.app.runtime.linux-x64",
+    "version": "11.0.1",
+    "hash": "sha256-TigAhXzMIhtS9BxNID7SeHEITItOo+Mgq7SvILNmCJw="
+  },
+  {
+    "pname": "microsoft.aspnetcore.razor.utilities.shared",
+    "version": "11.2.0-preview.26561.1",
+    "hash": "sha256-E1nv/BZM6e5ewVlP4GGHlwhQx9sYMZ/He3VsKmanL9c=",
+    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/d1622942-d16f-48e5-bc83-96f4539e7601/nuget/v3/flat2/microsoft.aspnetcore.razor.utilities.shared/11.2.0-preview.26561.1/microsoft.aspnetcore.razor.utilities.shared.11.2.0-preview.26561.1.nupkg"
+  },
+  {
+    "pname": "microsoft.bcl.asyncinterfaces",
+    "version": "10.0.10",
+    "hash": "sha256-5r0eu7pUUm+BaxoDeJ3FnL/J/z3WzoNKRbSATY8QOUI="
+  },
+  {
+    "pname": "microsoft.bcl.asyncinterfaces",
+    "version": "8.0.0",
+    "hash": "sha256-9aWmiwMJKrKr9ohD1KSuol37y+jdDxPGJct3m2/Bknw="
+  },
+  {
+    "pname": "microsoft.build",
+    "version": "18.14.0-1.26560.127",
+    "hash": "sha256-3EX1Nk/T0YeGQc4TA4vme64dWQBQ2hS1bN8MBx023fg=",
+    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/d1622942-d16f-48e5-bc83-96f4539e7601/nuget/v3/flat2/microsoft.build/18.14.0-1.26560.127/microsoft.build.18.14.0-1.26560.127.nupkg"
+  },
+  {
+    "pname": "microsoft.build.framework",
+    "version": "18.14.0-1.26560.127",
+    "hash": "sha256-J2IiYomseDpqtMCenkIx9pbrQuQgirb2e5I992pv/5s=",
+    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/d1622942-d16f-48e5-bc83-96f4539e7601/nuget/v3/flat2/microsoft.build.framework/18.14.0-1.26560.127/microsoft.build.framework.18.14.0-1.26560.127.nupkg"
+  },
+  {
+    "pname": "microsoft.build.locator",
+    "version": "1.10.12",
+    "hash": "sha256-bBaWXc7XD11xlr2bY50A7QHY+NVpQXySlThR7scjQDA="
+  },
+  {
+    "pname": "microsoft.codeanalysis.analyzers",
+    "version": "5.9.0",
+    "hash": "sha256-Oh/37B3mV4HUfJxgdC9xY6TpzpwJxwHNggLe2aINSZU="
+  },
+  {
+    "pname": "microsoft.codeanalysis.bannedapianalyzers",
+    "version": "5.14.0-1.26561.1",
+    "hash": "sha256-//rDGyRQeZiwi0h1JjDflTMo/NDU0SWAdJfDDljzOk8=",
+    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/d1622942-d16f-48e5-bc83-96f4539e7601/nuget/v3/flat2/microsoft.codeanalysis.bannedapianalyzers/5.14.0-1.26561.1/microsoft.codeanalysis.bannedapianalyzers.5.14.0-1.26561.1.nupkg"
+  },
+  {
+    "pname": "microsoft.codeanalysis.common",
+    "version": "5.14.0-1.26561.1",
+    "hash": "sha256-99xFM4ujIhgRvBlb0Cjh029g8oPZG3Y91RV6VBGlcOs=",
+    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/d1622942-d16f-48e5-bc83-96f4539e7601/nuget/v3/flat2/microsoft.codeanalysis.common/5.14.0-1.26561.1/microsoft.codeanalysis.common.5.14.0-1.26561.1.nupkg"
+  },
+  {
+    "pname": "microsoft.codeanalysis.csharp",
+    "version": "5.14.0-1.26561.1",
+    "hash": "sha256-KKhOLytNQazsg0jCj/1CkAiiwPO7rVgwJUNly+Lm7Fk=",
+    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/d1622942-d16f-48e5-bc83-96f4539e7601/nuget/v3/flat2/microsoft.codeanalysis.csharp/5.14.0-1.26561.1/microsoft.codeanalysis.csharp.5.14.0-1.26561.1.nupkg"
+  },
+  {
+    "pname": "microsoft.codeanalysis.csharp.features",
+    "version": "5.14.0-1.26561.1",
+    "hash": "sha256-Nxc3bkBhdtB1RKV6fvGnB0K/B+rjxuAfcvPH3IgvYd4=",
+    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/d1622942-d16f-48e5-bc83-96f4539e7601/nuget/v3/flat2/microsoft.codeanalysis.csharp.features/5.14.0-1.26561.1/microsoft.codeanalysis.csharp.features.5.14.0-1.26561.1.nupkg"
+  },
+  {
+    "pname": "microsoft.codeanalysis.csharp.workspaces",
+    "version": "5.14.0-1.26561.1",
+    "hash": "sha256-rAGiuxlTvh+3VRQiruTzJ3cfIf4AH0pmdH5H5iI2RaY=",
+    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/d1622942-d16f-48e5-bc83-96f4539e7601/nuget/v3/flat2/microsoft.codeanalysis.csharp.workspaces/5.14.0-1.26561.1/microsoft.codeanalysis.csharp.workspaces.5.14.0-1.26561.1.nupkg"
+  },
+  {
+    "pname": "microsoft.codeanalysis.elfie",
+    "version": "1.0.0",
+    "hash": "sha256-E/+PlegvWZ59e5Ti3TvKJBLa3qCnDKmi7+DcnOo1ufg="
+  },
+  {
+    "pname": "microsoft.codeanalysis.externalaccess.aspnetcore",
+    "version": "5.14.0-1.26561.1",
+    "hash": "sha256-jgZHelGIV2ipOwUCxuBeegeO3DTAdFrrJ1tcI/zdNIo=",
+    "url": "https://pkgs.dev.azure.com/azure-public/3ccf6661-f8ce-4e8a-bb2e-eff943ddd3c7/_packaging/3c18fd2c-cc7c-4cef-8ed7-20227ab3275b/nuget/v3/flat2/microsoft.codeanalysis.externalaccess.aspnetcore/5.14.0-1.26561.1/microsoft.codeanalysis.externalaccess.aspnetcore.5.14.0-1.26561.1.nupkg"
+  },
+  {
+    "pname": "microsoft.codeanalysis.externalaccess.extensions",
+    "version": "5.14.0-1.26561.1",
+    "hash": "sha256-oOyqUmfXCtCfbzu1ukad4WXC5ABWx3DI4fcs0omWxtU=",
+    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/d1622942-d16f-48e5-bc83-96f4539e7601/nuget/v3/flat2/microsoft.codeanalysis.externalaccess.extensions/5.14.0-1.26561.1/microsoft.codeanalysis.externalaccess.extensions.5.14.0-1.26561.1.nupkg"
+  },
+  {
+    "pname": "microsoft.codeanalysis.externalaccess.razorcompiler",
+    "version": "5.14.0-1.26561.1",
+    "hash": "sha256-O5ZZAqW4QEtC0xJu9hX2zLnZrjHS4i9wkx4LU213nQY=",
+    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/d1622942-d16f-48e5-bc83-96f4539e7601/nuget/v3/flat2/microsoft.codeanalysis.externalaccess.razorcompiler/5.14.0-1.26561.1/microsoft.codeanalysis.externalaccess.razorcompiler.5.14.0-1.26561.1.nupkg"
+  },
+  {
+    "pname": "microsoft.codeanalysis.features",
+    "version": "5.14.0-1.26561.1",
+    "hash": "sha256-sm5wIrc56TOof3ZKDYq1gcZV/2ryewvEov1nOFqvFzg=",
+    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/d1622942-d16f-48e5-bc83-96f4539e7601/nuget/v3/flat2/microsoft.codeanalysis.features/5.14.0-1.26561.1/microsoft.codeanalysis.features.5.14.0-1.26561.1.nupkg"
+  },
+  {
+    "pname": "microsoft.codeanalysis.features.externalaccess",
+    "version": "5.14.0-1.26561.1",
+    "hash": "sha256-zGrnHbEjq9aCRNib0zaTPQ1hmZcKmU+0iLGfymuBh9g=",
+    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/d1622942-d16f-48e5-bc83-96f4539e7601/nuget/v3/flat2/microsoft.codeanalysis.features.externalaccess/5.14.0-1.26561.1/microsoft.codeanalysis.features.externalaccess.5.14.0-1.26561.1.nupkg"
+  },
+  {
+    "pname": "microsoft.codeanalysis.languageserver.externalaccess",
+    "version": "5.14.0-1.26561.1",
+    "hash": "sha256-XqWb6QcqO+oCibBY3D9/2L6d4Lh7JbcKXy7bEoJ2fKA=",
+    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/d1622942-d16f-48e5-bc83-96f4539e7601/nuget/v3/flat2/microsoft.codeanalysis.languageserver.externalaccess/5.14.0-1.26561.1/microsoft.codeanalysis.languageserver.externalaccess.5.14.0-1.26561.1.nupkg"
+  },
+  {
+    "pname": "microsoft.codeanalysis.languageserver.protocol",
+    "version": "5.14.0-1.26561.1",
+    "hash": "sha256-XQOSBlEGzg4mpGz989CWjUD3BIqNj6Tq/d3uAJtRSRQ=",
+    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/d1622942-d16f-48e5-bc83-96f4539e7601/nuget/v3/flat2/microsoft.codeanalysis.languageserver.protocol/5.14.0-1.26561.1/microsoft.codeanalysis.languageserver.protocol.5.14.0-1.26561.1.nupkg"
+  },
+  {
+    "pname": "microsoft.codeanalysis.razor.compiler",
+    "version": "11.2.0-preview.26561.1",
+    "hash": "sha256-KK59j5f0Lc0kOFry6lqW7UmlZr+0bk0UR5Nx9kNPfmE=",
+    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/d1622942-d16f-48e5-bc83-96f4539e7601/nuget/v3/flat2/microsoft.codeanalysis.razor.compiler/11.2.0-preview.26561.1/microsoft.codeanalysis.razor.compiler.11.2.0-preview.26561.1.nupkg"
+  },
+  {
+    "pname": "microsoft.codeanalysis.razor.workspaces",
+    "version": "11.2.0-preview.26561.1",
+    "hash": "sha256-WuXcuVtfetLONuo+ACR7dhOufnBcyjc5Kbmz5pxAhwI=",
+    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/d1622942-d16f-48e5-bc83-96f4539e7601/nuget/v3/flat2/microsoft.codeanalysis.razor.workspaces/11.2.0-preview.26561.1/microsoft.codeanalysis.razor.workspaces.11.2.0-preview.26561.1.nupkg"
+  },
+  {
+    "pname": "microsoft.codeanalysis.remote.razor",
+    "version": "11.2.0-preview.26561.1",
+    "hash": "sha256-1kbNTJzqgePhfNhDi0jL4tEXn64ZiFTDXVr4w3i2K2o=",
+    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/d1622942-d16f-48e5-bc83-96f4539e7601/nuget/v3/flat2/microsoft.codeanalysis.remote.razor/11.2.0-preview.26561.1/microsoft.codeanalysis.remote.razor.11.2.0-preview.26561.1.nupkg"
+  },
+  {
+    "pname": "microsoft.codeanalysis.remote.servicehub",
+    "version": "5.14.0-1.26561.1",
+    "hash": "sha256-uDUEBswGa6d7KlkQsPbLB4JFYbgfPKoAlviG111pVnw=",
+    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/d1622942-d16f-48e5-bc83-96f4539e7601/nuget/v3/flat2/microsoft.codeanalysis.remote.servicehub/5.14.0-1.26561.1/microsoft.codeanalysis.remote.servicehub.5.14.0-1.26561.1.nupkg"
+  },
+  {
+    "pname": "microsoft.codeanalysis.remote.workspaces",
+    "version": "5.14.0-1.26561.1",
+    "hash": "sha256-zslOiJ5cu2zTpHy1LwvNwJs6nK4qocwnAmcRktqamFM=",
+    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/d1622942-d16f-48e5-bc83-96f4539e7601/nuget/v3/flat2/microsoft.codeanalysis.remote.workspaces/5.14.0-1.26561.1/microsoft.codeanalysis.remote.workspaces.5.14.0-1.26561.1.nupkg"
+  },
+  {
+    "pname": "microsoft.codeanalysis.scripting.common",
+    "version": "5.14.0-1.26561.1",
+    "hash": "sha256-TiRI9kouP86O727XlkU13t0nY08okHzh4aT7R5HjorM=",
+    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/d1622942-d16f-48e5-bc83-96f4539e7601/nuget/v3/flat2/microsoft.codeanalysis.scripting.common/5.14.0-1.26561.1/microsoft.codeanalysis.scripting.common.5.14.0-1.26561.1.nupkg"
+  },
+  {
+    "pname": "microsoft.codeanalysis.workspaces.common",
+    "version": "5.14.0-1.26561.1",
+    "hash": "sha256-BqBc0FRWgeftP6tu6iZwPDfTg3FoSZl1KMHc0DRntW0=",
+    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/d1622942-d16f-48e5-bc83-96f4539e7601/nuget/v3/flat2/microsoft.codeanalysis.workspaces.common/5.14.0-1.26561.1/microsoft.codeanalysis.workspaces.common.5.14.0-1.26561.1.nupkg"
+  },
+  {
+    "pname": "microsoft.codeanalysis.workspaces.msbuild",
+    "version": "5.14.0-1.26561.1",
+    "hash": "sha256-EuXjmGIDxMwH8sIA3bJr/CAL9LPue6oFmx3JIUPVwFo=",
+    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/d1622942-d16f-48e5-bc83-96f4539e7601/nuget/v3/flat2/microsoft.codeanalysis.workspaces.msbuild/5.14.0-1.26561.1/microsoft.codeanalysis.workspaces.msbuild.5.14.0-1.26561.1.nupkg"
+  },
+  {
+    "pname": "microsoft.diagnostics.dbgshim",
+    "version": "10.0.750501",
+    "hash": "sha256-yc0PHiUk97ADrwGp9r7borFxo7B3Q1/3ApfsvVZdHcQ="
+  },
+  {
+    "pname": "microsoft.diagnostics.dbgshim.linux-arm",
+    "version": "10.0.750501",
+    "hash": "sha256-qaGIFgoKQWJTxrWP8JmjVoREzL/4kRyvGxQAx8KvJQM="
+  },
+  {
+    "pname": "microsoft.diagnostics.dbgshim.linux-arm64",
+    "version": "10.0.750501",
+    "hash": "sha256-ZZyXIGGdCxQ2jLF7E92ZQjbLri1X08Kba7O7o77PiRs="
+  },
+  {
+    "pname": "microsoft.diagnostics.dbgshim.linux-musl-arm",
+    "version": "10.0.750501",
+    "hash": "sha256-YnczOh70LT+/A/WvC3v9mV36D315Shm/kZG7+Dljg2M="
+  },
+  {
+    "pname": "microsoft.diagnostics.dbgshim.linux-musl-arm64",
+    "version": "10.0.750501",
+    "hash": "sha256-i2DS7dh7TMLxN4xBJPrhC23Z6Pwp4OClKx1gSDm59E0="
+  },
+  {
+    "pname": "microsoft.diagnostics.dbgshim.linux-musl-x64",
+    "version": "10.0.750501",
+    "hash": "sha256-mHVF2qEOHyKynt8gplrCSNEPEijk0opDfsgIiRZSTOY="
+  },
+  {
+    "pname": "microsoft.diagnostics.dbgshim.linux-x64",
+    "version": "10.0.750501",
+    "hash": "sha256-eIpmqEBN/GSavC74dl5yheEbrZY8qx3QxmLFEnw5u1s="
+  },
+  {
+    "pname": "microsoft.diagnostics.dbgshim.osx-arm64",
+    "version": "10.0.750501",
+    "hash": "sha256-KW7pVAmvfuM2s8otyPDYOCChJ+We1XbBEMoDplv7CtU="
+  },
+  {
+    "pname": "microsoft.diagnostics.dbgshim.osx-x64",
+    "version": "10.0.750501",
+    "hash": "sha256-YCDZUlccg0NhigIl9D4Qb3kZlZG6Jdfx/5chUswZPnA="
+  },
+  {
+    "pname": "microsoft.diagnostics.dbgshim.win-arm64",
+    "version": "10.0.750501",
+    "hash": "sha256-lLPQqZe7DA3euHCQGnBopn4tCXSUGoH/enJtYtAxEIs="
+  },
+  {
+    "pname": "microsoft.diagnostics.dbgshim.win-x64",
+    "version": "10.0.750501",
+    "hash": "sha256-dEH7DAoU6nBc3CCKTbGaXiOOc2aZIoaRcSy5DMTb8Gk="
+  },
+  {
+    "pname": "microsoft.diagnostics.dbgshim.win-x86",
+    "version": "10.0.750501",
+    "hash": "sha256-aWtm63D1+IM73lvHNI+hB9tAMsNxKZ5iyPZmu2DaRGg="
+  },
+  {
+    "pname": "microsoft.diagnostics.netcore.client",
+    "version": "0.2.750501",
+    "hash": "sha256-LXpWYMWBrHzyOtx/Zej3mvC3RCxLU74E1u4gDMFS6rs="
+  },
+  {
+    "pname": "microsoft.diasymreader",
+    "version": "2.2.10",
+    "hash": "sha256-ddMkW7sG5FpEUSDbhw1R+d4SPb6P5UIsIoi5tdPzbP4="
+  },
+  {
+    "pname": "microsoft.extensions.configuration",
+    "version": "11.0.0",
+    "hash": "sha256-671tFJZwfnbsh+9TZh1lQW6T0VK7rwr9xuEluQVu6i8="
+  },
+  {
+    "pname": "microsoft.extensions.configuration",
+    "version": "11.0.1",
+    "hash": "sha256-xr3LHVxMCaOTxrn4R951GAuDbl/vgVo4CdB4fNXBVxk="
+  },
+  {
+    "pname": "microsoft.extensions.configuration.binder",
+    "version": "11.0.0",
+    "hash": "sha256-JkEtdLlcdP1W95Zp1G+UGFg0X0yvGrmx24pCpraMLck="
+  },
+  {
+    "pname": "microsoft.extensions.configuration.binder",
+    "version": "11.0.1",
+    "hash": "sha256-uar9anjbQmV6MCCJMkBCkIZw13yLN1YDAVon7jYwzDk="
+  },
+  {
+    "pname": "microsoft.extensions.configuration.environmentvariables",
+    "version": "11.0.0",
+    "hash": "sha256-Dm12/9mbyC3r8skQYPagU9PWoQElhoPNYr5q5BH3Dho="
+  },
+  {
+    "pname": "microsoft.extensions.dependencyinjection",
+    "version": "10.0.10",
+    "hash": "sha256-SZDbEORdMQa+Zg9F29lP5By7jaT5b9XLj8LAx7j1EZA="
+  },
+  {
+    "pname": "microsoft.extensions.dependencyinjection",
+    "version": "11.0.0",
+    "hash": "sha256-TFlRVeUCPzcEZH2wYWZdvZNUxO3QmIP3dI7BnyRDY/U="
+  },
+  {
+    "pname": "microsoft.extensions.dependencyinjection",
+    "version": "11.0.1",
+    "hash": "sha256-4HZbSrFdwkcVsAnoKHtzu/lfrquEm5QB7/R1lNiA7uk="
+  },
+  {
+    "pname": "microsoft.extensions.diagnostics",
+    "version": "11.0.1",
+    "hash": "sha256-vAdN9QU9I+SF3c8muAE5KP0l/gerOr6f+JCVuBzcUyg="
+  },
+  {
+    "pname": "microsoft.extensions.filesystemglobbing",
+    "version": "11.0.1",
+    "hash": "sha256-9jb1nV78nmttLeaR4Fd5OZvMC47ZdvxsaoAV0K9FcV8="
+  },
+  {
+    "pname": "microsoft.extensions.http",
+    "version": "11.0.1",
+    "hash": "sha256-VeOzu1qOU3+p18YQtdGjhVqqHKxdYuL8fbLZYM8MGjw="
+  },
+  {
+    "pname": "microsoft.extensions.logging",
+    "version": "10.0.10",
+    "hash": "sha256-Cw8ASciR8mlMNLWJ5Mmn/k6SqLS12lN+G8tyPOq/PtQ="
+  },
+  {
+    "pname": "microsoft.extensions.logging",
+    "version": "11.0.0",
+    "hash": "sha256-oT1Vzv1rJXi4xcQNWdjtp7g4xukeA/n7utd1pjFFhto="
+  },
+  {
+    "pname": "microsoft.extensions.logging",
+    "version": "11.0.1",
+    "hash": "sha256-5zBb2etiXydryfgelMZgtD5UvjRR3UtgAsvZFpvX/+c="
+  },
+  {
+    "pname": "microsoft.extensions.logging.configuration",
+    "version": "11.0.0",
+    "hash": "sha256-2W57ohN/0jhMVS7VgbDpGlL1nJKETcxv/vbRQRZGKk8="
+  },
+  {
+    "pname": "microsoft.extensions.logging.configuration",
+    "version": "11.0.1",
+    "hash": "sha256-yE9pzE3YiyLHlqB/QW+y3g15TInWUAGcbIqI4IraS28="
+  },
+  {
+    "pname": "microsoft.extensions.logging.console",
+    "version": "11.0.1",
+    "hash": "sha256-ow47QUOeeQsqdJd1tVi83VPkUwPnc5YcRBJUM7pKQb0="
+  },
+  {
+    "pname": "microsoft.extensions.options.configurationextensions",
+    "version": "11.0.0",
+    "hash": "sha256-/BL3lsMOiDomHIH8A8b3t1TkyLjyeL6XfFnQc5Ehe3U="
+  },
+  {
+    "pname": "microsoft.extensions.options.configurationextensions",
+    "version": "11.0.1",
+    "hash": "sha256-VpA9jGr2g09qKGxeq/DTl2/bDrC1BhwqJoGQTRPY6SU="
+  },
+  {
+    "pname": "microsoft.net.stringtools",
+    "version": "17.6.3",
+    "hash": "sha256-mqQP+T0EDDbdqLbSMKNuXFkG2LKNvCCX/I6LGKiWd6I=",
+    "url": "https://pkgs.dev.azure.com/azure-public/3ccf6661-f8ce-4e8a-bb2e-eff943ddd3c7/_packaging/491596af-6d2d-439e-80bb-1ebb3b54f9a8/nuget/v3/flat2/microsoft.net.stringtools/17.6.3/microsoft.net.stringtools.17.6.3.nupkg"
+  },
+  {
+    "pname": "microsoft.net.stringtools",
+    "version": "18.14.0-1.26560.127",
+    "hash": "sha256-jSr6ihxZ4+BSVpaFbNqWKtt1bYsf1W+ZdwMxcccE3Sk=",
+    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/d1622942-d16f-48e5-bc83-96f4539e7601/nuget/v3/flat2/microsoft.net.stringtools/18.14.0-1.26560.127/microsoft.net.stringtools.18.14.0-1.26560.127.nupkg"
+  },
+  {
+    "pname": "microsoft.net.stringtools",
+    "version": "18.7.1",
+    "hash": "sha256-sTEk+neir/Qbrn93/T1C3qUl25J0kvD/Mf6ojoBgzQc="
+  },
+  {
+    "pname": "microsoft.netcore.app.runtime.linux-x64",
+    "version": "11.0.1",
+    "hash": "sha256-hFlGT7FyOfHtX6njLjQK/vBV+WFdqacNhLP+l6F8eR8="
+  },
+  {
+    "pname": "microsoft.servicehub.analyzers",
+    "version": "4.11.156",
+    "hash": "sha256-2GGRgH8bQJMPVIxIT03vFmKw4GfPJ2k2b/7IoOWB2yc=",
+    "url": "https://pkgs.dev.azure.com/azure-public/3ccf6661-f8ce-4e8a-bb2e-eff943ddd3c7/_packaging/491596af-6d2d-439e-80bb-1ebb3b54f9a8/nuget/v3/flat2/microsoft.servicehub.analyzers/4.11.156/microsoft.servicehub.analyzers.4.11.156.nupkg"
+  },
+  {
+    "pname": "microsoft.servicehub.client",
+    "version": "4.6.3200",
+    "hash": "sha256-cEXlKEJbQxKztw5g+k9GNTZ0fbHVDCp8/JuMqCK6bAE=",
+    "url": "https://pkgs.dev.azure.com/azure-public/3ccf6661-f8ce-4e8a-bb2e-eff943ddd3c7/_packaging/491596af-6d2d-439e-80bb-1ebb3b54f9a8/nuget/v3/flat2/microsoft.servicehub.client/4.6.3200/microsoft.servicehub.client.4.6.3200.nupkg"
+  },
+  {
+    "pname": "microsoft.servicehub.framework",
+    "version": "4.11.156",
+    "hash": "sha256-wxxkDhIXYny19ClsbeoZcITv6dNF+4IouMerHiVYJIE=",
+    "url": "https://pkgs.dev.azure.com/azure-public/3ccf6661-f8ce-4e8a-bb2e-eff943ddd3c7/_packaging/491596af-6d2d-439e-80bb-1ebb3b54f9a8/nuget/v3/flat2/microsoft.servicehub.framework/4.11.156/microsoft.servicehub.framework.4.11.156.nupkg"
+  },
+  {
+    "pname": "microsoft.servicehub.framework",
+    "version": "4.8.47",
+    "hash": "sha256-E6M1/jt84cr0HoODwO5BjcelOs+YsD61mlHQnvaMg20=",
+    "url": "https://pkgs.dev.azure.com/azure-public/3ccf6661-f8ce-4e8a-bb2e-eff943ddd3c7/_packaging/491596af-6d2d-439e-80bb-1ebb3b54f9a8/nuget/v3/flat2/microsoft.servicehub.framework/4.8.47/microsoft.servicehub.framework.4.8.47.nupkg"
+  },
+  {
+    "pname": "microsoft.templateengine.abstractions",
+    "version": "11.0.101",
+    "hash": "sha256-k3+6Ki4UilaXwubisEQTFhu1wiqzoynq2IRuMREipIs="
+  },
+  {
+    "pname": "microsoft.templateengine.core",
+    "version": "11.0.101",
+    "hash": "sha256-tJoEFeVRbEinaesgE3CaoELiu+YBXERvk4AZb21MClg="
+  },
+  {
+    "pname": "microsoft.templateengine.core.contracts",
+    "version": "11.0.101",
+    "hash": "sha256-lwA/XQHKSHx5wrbpGGn1io5FGTSXw9ELvKOyjxN33vU="
+  },
+  {
+    "pname": "microsoft.templateengine.edge",
+    "version": "11.0.101",
+    "hash": "sha256-ee6c9p6tSncL3AaTzOitGnwEomBXTpDTsSc+4ibBqe8="
+  },
+  {
+    "pname": "microsoft.templateengine.ide",
+    "version": "11.0.101",
+    "hash": "sha256-CwztZzV/ydyzSAq1KuL3XsieAMxSTofcp2DWv3ONtHo="
+  },
+  {
+    "pname": "microsoft.templateengine.orchestrator.runnableprojects",
+    "version": "11.0.101",
+    "hash": "sha256-s6FwgQaJQwXsG6iZVuLmbpMFdcwCOWooL9Q5Z1NToTc="
+  },
+  {
+    "pname": "microsoft.templateengine.utils",
+    "version": "11.0.101",
+    "hash": "sha256-Z3g0oCsH0DzctX+Lf/IphpNF/1pim0oq3q4d1s+K+fA="
+  },
+  {
+    "pname": "microsoft.templatesearch.common",
+    "version": "11.0.101",
+    "hash": "sha256-kzd0ynKhlSjx8dMew5Q5l35b361qE8yPeGlo8ZIpYmk="
+  },
+  {
+    "pname": "microsoft.visualstudio.composition",
+    "version": "18.9.52",
+    "hash": "sha256-+3jMjZOFxEYGiOoyImxUzLQGlHnFzSAKKiI9wvB0mRQ=",
+    "url": "https://pkgs.dev.azure.com/azure-public/3ccf6661-f8ce-4e8a-bb2e-eff943ddd3c7/_packaging/491596af-6d2d-439e-80bb-1ebb3b54f9a8/nuget/v3/flat2/microsoft.visualstudio.composition/18.9.52/microsoft.visualstudio.composition.18.9.52.nupkg"
+  },
+  {
+    "pname": "microsoft.visualstudio.composition",
+    "version": "18.9.78",
+    "hash": "sha256-x3dXKa8H6Ds9KxDZQiZr4liscVtdyKvJvc58qIkJGYA=",
+    "url": "https://pkgs.dev.azure.com/azure-public/3ccf6661-f8ce-4e8a-bb2e-eff943ddd3c7/_packaging/491596af-6d2d-439e-80bb-1ebb3b54f9a8/nuget/v3/flat2/microsoft.visualstudio.composition/18.9.78/microsoft.visualstudio.composition.18.9.78.nupkg"
+  },
+  {
+    "pname": "microsoft.visualstudio.composition",
+    "version": "18.9.89",
+    "hash": "sha256-ZyEBGx9z+NpwMEbOzkA2vlJ1ATDlcDgOAOI2p/f3YCE="
+  },
+  {
+    "pname": "microsoft.visualstudio.composition.analyzers",
+    "version": "18.9.78",
+    "hash": "sha256-ywc2dd+RwGvgxYqaF25voVHNCmjTSFC3E+OF3tNsNxg=",
+    "url": "https://pkgs.dev.azure.com/azure-public/3ccf6661-f8ce-4e8a-bb2e-eff943ddd3c7/_packaging/491596af-6d2d-439e-80bb-1ebb3b54f9a8/nuget/v3/flat2/microsoft.visualstudio.composition.analyzers/18.9.78/microsoft.visualstudio.composition.analyzers.18.9.78.nupkg"
+  },
+  {
+    "pname": "microsoft.visualstudio.composition.analyzers",
+    "version": "18.9.89",
+    "hash": "sha256-xWV8Ow0H1/4b3iNnXNJzomB3373fjVq4AEDvjgGxUSw="
+  },
+  {
+    "pname": "microsoft.visualstudio.debugger.contracts",
+    "version": "18.3.0-beta.26461.1",
+    "hash": "sha256-Px/5eYBO30xpyDa8Yyl5Z5+VIhC8Zzn/pRjCr9nlWBU=",
+    "url": "https://pkgs.dev.azure.com/azure-public/3ccf6661-f8ce-4e8a-bb2e-eff943ddd3c7/_packaging/3c18fd2c-cc7c-4cef-8ed7-20227ab3275b/nuget/v3/flat2/microsoft.visualstudio.debugger.contracts/18.3.0-beta.26461.1/microsoft.visualstudio.debugger.contracts.18.3.0-beta.26461.1.nupkg"
+  },
+  {
+    "pname": "microsoft.visualstudio.remotecontrol",
+    "version": "16.3.52",
+    "hash": "sha256-J/egIc9ovDi1MUrnyKnpadECQqAB1WUUyrbxINv4zRE="
+  },
+  {
+    "pname": "microsoft.visualstudio.rpccontracts",
+    "version": "17.13.7",
+    "hash": "sha256-l5BC3lKERLvDeWfLf/vx6D+WVGrsAG+NhbSMm1FocrU="
+  },
+  {
+    "pname": "microsoft.visualstudio.rpccontracts",
+    "version": "18.12.772",
+    "hash": "sha256-DmIaCmH7/JkPpKf0/nNVomLWrNX6CQhZdyikGLCGOnQ=",
+    "url": "https://pkgs.dev.azure.com/azure-public/3ccf6661-f8ce-4e8a-bb2e-eff943ddd3c7/_packaging/491596af-6d2d-439e-80bb-1ebb3b54f9a8/nuget/v3/flat2/microsoft.visualstudio.rpccontracts/18.12.772/microsoft.visualstudio.rpccontracts.18.12.772.nupkg"
+  },
+  {
+    "pname": "microsoft.visualstudio.solutionpersistence",
+    "version": "1.0.52",
+    "hash": "sha256-KZGPtOXe6Hv8RrkcsgoLKTRyaCScIpQEa2NhNB3iOXw="
+  },
+  {
+    "pname": "microsoft.visualstudio.telemetry",
+    "version": "17.14.18",
+    "hash": "sha256-WUxacqD+0elQIrseb5EEbt3HKwbiKuaZrGOdiF9H7XA="
+  },
+  {
+    "pname": "microsoft.visualstudio.telemetry",
+    "version": "18.3.193",
+    "hash": "sha256-bgSyK6bf7W2P4KVYjTrAylhjHEBSnj1M5eIvZU3iyS4="
+  },
+  {
+    "pname": "microsoft.visualstudio.threading",
+    "version": "17.12.19",
+    "hash": "sha256-4lriaeIL8wbirIvT1sxLTsL8dny+0Puq+OFxrp/4nng="
+  },
+  {
+    "pname": "microsoft.visualstudio.threading",
+    "version": "18.7.131",
+    "hash": "sha256-fRteORe/HlJXP058uTMR2I7pQvvIOXSth9msehBe3Bc=",
+    "url": "https://pkgs.dev.azure.com/azure-public/3ccf6661-f8ce-4e8a-bb2e-eff943ddd3c7/_packaging/491596af-6d2d-439e-80bb-1ebb3b54f9a8/nuget/v3/flat2/microsoft.visualstudio.threading/18.7.131/microsoft.visualstudio.threading.18.7.131.nupkg"
+  },
+  {
+    "pname": "microsoft.visualstudio.threading.analyzers",
+    "version": "18.7.131",
+    "hash": "sha256-AA4vZO7DyWqnYpSW8lPznjzu/3NYdfPajeL3cInGD6w=",
+    "url": "https://pkgs.dev.azure.com/azure-public/3ccf6661-f8ce-4e8a-bb2e-eff943ddd3c7/_packaging/491596af-6d2d-439e-80bb-1ebb3b54f9a8/nuget/v3/flat2/microsoft.visualstudio.threading.analyzers/18.7.131/microsoft.visualstudio.threading.analyzers.18.7.131.nupkg"
+  },
+  {
+    "pname": "microsoft.visualstudio.threading.only",
+    "version": "17.13.61",
+    "hash": "sha256-D+KpMcqaqQUcUAROpNyKNeyjNbsc+t/WcWz84WIKTt8=",
+    "url": "https://pkgs.dev.azure.com/azure-public/3ccf6661-f8ce-4e8a-bb2e-eff943ddd3c7/_packaging/491596af-6d2d-439e-80bb-1ebb3b54f9a8/nuget/v3/flat2/microsoft.visualstudio.threading.only/17.13.61/microsoft.visualstudio.threading.only.17.13.61.nupkg"
+  },
+  {
+    "pname": "microsoft.visualstudio.threading.only",
+    "version": "18.12.1",
+    "hash": "sha256-cGKZOaD74/xaqFLYMt2OuclHZyHheEfULHrdH6CLaOI=",
+    "url": "https://pkgs.dev.azure.com/azure-public/3ccf6661-f8ce-4e8a-bb2e-eff943ddd3c7/_packaging/491596af-6d2d-439e-80bb-1ebb3b54f9a8/nuget/v3/flat2/microsoft.visualstudio.threading.only/18.12.1/microsoft.visualstudio.threading.only.18.12.1.nupkg"
+  },
+  {
+    "pname": "microsoft.visualstudio.threading.only",
+    "version": "18.7.131",
+    "hash": "sha256-Me/uKbj8qOBVF4YakHj+XRny/8U0MHjWbsiRXBYjMww=",
+    "url": "https://pkgs.dev.azure.com/azure-public/3ccf6661-f8ce-4e8a-bb2e-eff943ddd3c7/_packaging/491596af-6d2d-439e-80bb-1ebb3b54f9a8/nuget/v3/flat2/microsoft.visualstudio.threading.only/18.7.131/microsoft.visualstudio.threading.only.18.7.131.nupkg"
+  },
+  {
+    "pname": "microsoft.visualstudio.threading.only",
+    "version": "18.7.23",
+    "hash": "sha256-xkDoDPbBiZQIemCJ6pYuP7tt6hpS6DujYVuxDR0TE3Y="
+  },
+  {
+    "pname": "microsoft.visualstudio.utilities.internal",
+    "version": "16.3.170",
+    "hash": "sha256-+Saum7ENwXpyGza7af8mUbhUCEfAbIirrCXzygLYhNE="
+  },
+  {
+    "pname": "microsoft.visualstudio.utilities.internal",
+    "version": "16.3.42",
+    "hash": "sha256-am72p6KsOmqko/LTvF0KacbAHhFo8YnoogWdZiDOhvo="
+  },
+  {
+    "pname": "microsoft.visualstudio.utilities.internal",
+    "version": "16.3.90",
+    "hash": "sha256-8RYt786T7QLbeSW86LU1rtcC4Qw61gAH6e99VBlkEeM=",
+    "url": "https://pkgs.dev.azure.com/azure-public/3ccf6661-f8ce-4e8a-bb2e-eff943ddd3c7/_packaging/491596af-6d2d-439e-80bb-1ebb3b54f9a8/nuget/v3/flat2/microsoft.visualstudio.utilities.internal/16.3.90/microsoft.visualstudio.utilities.internal.16.3.90.nupkg"
+  },
+  {
+    "pname": "microsoft.visualstudio.validation",
+    "version": "17.13.22",
+    "hash": "sha256-ArINoBy7Q8bTCVPM9/y8MH0pe8TkhaYrH9PjrZijnY0="
+  },
+  {
+    "pname": "microsoft.visualstudio.validation",
+    "version": "17.8.8",
+    "hash": "sha256-A/Wjr2kJ7/VQa+rejzO42iSDHS0JxEp8GXq9/p8Q3+k=",
+    "url": "https://pkgs.dev.azure.com/azure-public/3ccf6661-f8ce-4e8a-bb2e-eff943ddd3c7/_packaging/491596af-6d2d-439e-80bb-1ebb3b54f9a8/nuget/v3/flat2/microsoft.visualstudio.validation/17.8.8/microsoft.visualstudio.validation.17.8.8.nupkg"
+  },
+  {
+    "pname": "microsoft.visualstudio.validation",
+    "version": "18.7.19",
+    "hash": "sha256-R++jhar/oTykLKizfZ4TNsyjI0syAMjXgFBh98hiNHs="
+  },
+  {
+    "pname": "mp.microsoft.codeanalysis.csharp.expressionevaluator.expressioncompiler",
+    "version": "5.12.0",
+    "hash": "sha256-F5cDqvk67Z6wWQsOtgkDvtYgZ4g07UXToMlfkZBSUmE="
+  },
+  {
+    "pname": "mp.microsoft.codeanalysis.expressionevaluator.expressioncompiler",
+    "version": "5.12.0",
+    "hash": "sha256-nZj6sDEzKsFurLZmQhC3jIzPEVJ+gto5z9QFP7ZfVtg="
+  },
+  {
+    "pname": "neosmart.asynclock",
+    "version": "3.2.1",
+    "hash": "sha256-4V40L1fvcYg0Gbg/qikZEeM10mv8lNXERdPHVR27TKE="
+  },
+  {
+    "pname": "nerdbank.messagepack",
+    "version": "1.2.34",
+    "hash": "sha256-rUCJNLVojA5XkNaa0Xx5gC+G1iH9nOncaUngk+/I1e4="
+  },
+  {
+    "pname": "nerdbank.messagepack",
+    "version": "1.4.95",
+    "hash": "sha256-bXOZ8PT08ilHjIeJNiBPj2PSPe/sJcBIDG1UjbHgdzA="
+  },
+  {
+    "pname": "nerdbank.streams",
+    "version": "2.13.16",
+    "hash": "sha256-VdiB31IDleh/hDFtxAtL2N0WAHo8PgyyyX3Q6/un93A="
+  },
+  {
+    "pname": "newtonsoft.json",
+    "version": "13.0.1",
+    "hash": "sha256-K2tSVW4n4beRPzPu3rlVaBEMdGvWSv/3Q1fxaDh4Mjo="
+  },
+  {
+    "pname": "newtonsoft.json",
+    "version": "13.0.3",
+    "hash": "sha256-hy/BieY4qxBWVVsDqqOPaLy1QobiIapkbrESm6v2PHc="
+  },
+  {
+    "pname": "newtonsoft.json",
+    "version": "13.0.4",
+    "hash": "sha256-8JCB1FdAW681qXP6DFDWvycu1oPyVoxaYgpJ2pUvZSk="
+  },
+  {
+    "pname": "nuget.common",
+    "version": "8.0.1",
+    "hash": "sha256-sXqJWf4VWx0xV7oc+hCoFbu4iQD72F0bxNRri8fcAgc="
+  },
+  {
+    "pname": "nuget.common",
+    "version": "8.0.1-rc.57104",
+    "hash": "sha256-FXRxwXAMFTTdzqYU1xBcqWoEE9QmI10wfewjzAZeQhg=",
+    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/d1622942-d16f-48e5-bc83-96f4539e7601/nuget/v3/flat2/nuget.common/8.0.1-rc.57104/nuget.common.8.0.1-rc.57104.nupkg"
+  },
+  {
+    "pname": "nuget.configuration",
+    "version": "8.0.1",
+    "hash": "sha256-/gqarWMoH92jXYAVDltfRuc/kfPdqyQVRS/4SOx+ZdY="
+  },
+  {
+    "pname": "nuget.configuration",
+    "version": "8.0.1-rc.57104",
+    "hash": "sha256-vqhSg+l4QTIslnBa1Mj3d+mgr2OpnzxaOQeh3iifEN0=",
+    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/d1622942-d16f-48e5-bc83-96f4539e7601/nuget/v3/flat2/nuget.configuration/8.0.1-rc.57104/nuget.configuration.8.0.1-rc.57104.nupkg"
+  },
+  {
+    "pname": "nuget.credentials",
+    "version": "8.0.1-rc.57104",
+    "hash": "sha256-JV1KZgsFh6nafpdAazX2eP0an96Zxbpu8IERQ2pMcTQ=",
+    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/d1622942-d16f-48e5-bc83-96f4539e7601/nuget/v3/flat2/nuget.credentials/8.0.1-rc.57104/nuget.credentials.8.0.1-rc.57104.nupkg"
+  },
+  {
+    "pname": "nuget.dependencyresolver.core",
+    "version": "8.0.1",
+    "hash": "sha256-kSoRvvREp+bORN3yMjd6t7PTW/MfDzlyFijeM2HeT2U="
+  },
+  {
+    "pname": "nuget.frameworks",
+    "version": "8.0.1",
+    "hash": "sha256-oqqOHvBWNAM8TqslJGwiBhFFoSu13cVoSQCBjsxfbBU="
+  },
+  {
+    "pname": "nuget.frameworks",
+    "version": "8.0.1-rc.57104",
+    "hash": "sha256-Gwo+8bRuSibKaT75/oEQ4xVvq6eIFCxUJhdVhE+9a+Q=",
+    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/d1622942-d16f-48e5-bc83-96f4539e7601/nuget/v3/flat2/nuget.frameworks/8.0.1-rc.57104/nuget.frameworks.8.0.1-rc.57104.nupkg"
+  },
+  {
+    "pname": "nuget.librarymodel",
+    "version": "8.0.1",
+    "hash": "sha256-PXZN/6ZBBxJ6AO28Znz2bl61nKfdFqrwchYmLfPLvc8="
+  },
+  {
+    "pname": "nuget.packaging",
+    "version": "8.0.1",
+    "hash": "sha256-A+8P6ef418c0DZC7ryZCHdDOk1VnL8onXb6LOwCGlOE="
+  },
+  {
+    "pname": "nuget.packaging",
+    "version": "8.0.1-rc.57104",
+    "hash": "sha256-C3lBQ46UwUWpTZ2r8k2IO/NG/8delLUgBKSMyfHITQE=",
+    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/d1622942-d16f-48e5-bc83-96f4539e7601/nuget/v3/flat2/nuget.packaging/8.0.1-rc.57104/nuget.packaging.8.0.1-rc.57104.nupkg"
+  },
+  {
+    "pname": "nuget.projectmodel",
+    "version": "8.0.1",
+    "hash": "sha256-pWAikC8Iss4PQXT0nE6ivcBw9vzwKTtlp1wAv9r3Zyw="
+  },
+  {
+    "pname": "nuget.protocol",
+    "version": "8.0.1",
+    "hash": "sha256-g4HWwExKeFgXIvNhmIFve/iYwLVqeBUr8Q7KZvExHzU="
+  },
+  {
+    "pname": "nuget.versioning",
+    "version": "8.0.1",
+    "hash": "sha256-YrB2qjY+FAhVew946Hwkqxbp7OadmG/ItmFH2s/Lr3g="
+  },
+  {
+    "pname": "observablecollections",
+    "version": "3.3.4",
+    "hash": "sha256-/4SPmTazrQcF5IW/kT0ZYyDwOCWAPGmFUVywCrvDgxs="
+  },
+  {
+    "pname": "observablecollections.r3",
+    "version": "3.3.4",
+    "hash": "sha256-oOQ7j/U2XnMsooMTs8VenoiuupoixfXcJmppYy8/5tI="
+  },
+  {
+    "pname": "octokit",
+    "version": "14.0.0",
+    "hash": "sha256-pTSI7Tz5VFd4Ydx1laE+VkZfhsl7Rbgw42PBqhyVvyI="
+  },
+  {
+    "pname": "opentelemetry",
+    "version": "1.22.0",
+    "hash": "sha256-ArYavUDF4YxjoJStGkVYV5QJv5mjtSiPqrqkLA3rqt0="
+  },
+  {
+    "pname": "opentelemetry.api",
+    "version": "1.21.0",
+    "hash": "sha256-YUmcMN6v16RWbcHsAzY3/yCuTh0ad5PbsHvzV1f2ysE="
+  },
+  {
+    "pname": "opentelemetry.api",
+    "version": "1.22.0",
+    "hash": "sha256-H7EqSOuoFInROnYwf7j2VvzSDkHMbjxlvwf4CWjAi9Y="
+  },
+  {
+    "pname": "opentelemetry.api.providerbuilderextensions",
+    "version": "1.21.0",
+    "hash": "sha256-hqHsKZxxVUNHT1e1vfqQjHEMG76izJbEGLosOxIMSAE="
+  },
+  {
+    "pname": "opentelemetry.api.providerbuilderextensions",
+    "version": "1.22.0",
+    "hash": "sha256-dRAaP1OLw9XNNzBEolj6VQMnayFtky0rWbUbYPSC6fI="
+  },
+  {
+    "pname": "opentelemetry.exporter.opentelemetryprotocol",
+    "version": "1.22.0",
+    "hash": "sha256-EN7cZ/gGexH7sM0qPTO739kpRQ36ggmBUGdEdP1hxWA="
+  },
+  {
+    "pname": "opentelemetry.extensions.hosting",
+    "version": "1.22.0",
+    "hash": "sha256-GmIfIBblN3MqT1Xjb4ZGhO41m6bt4WOZpq603nJlStI="
+  },
+  {
+    "pname": "opentelemetry.instrumentation.http",
+    "version": "1.21.0",
+    "hash": "sha256-1x+pvJQ8l0oICbEzEzw3tUtSLkaxkg11Tcr+gDUYHZo="
+  },
+  {
+    "pname": "opentelemetry.instrumentation.runtime",
+    "version": "1.21.0",
+    "hash": "sha256-n1lj1fs7uf/ItOo/0V+Liy41FF+zNMCHfDy3KTHhncc="
+  },
+  {
+    "pname": "polytype",
+    "version": "1.3.1",
+    "hash": "sha256-J/7MGrY/O0MW429HtRFHPbOD21XLa0c1XSg+wJFky4w="
+  },
+  {
+    "pname": "polytype",
+    "version": "1.4.1",
+    "hash": "sha256-BmsjcBp1QeYSfj48Nz0T4FigslsHyj76SWXNgxeL9GQ="
+  },
+  {
+    "pname": "r3",
+    "version": "1.3.1",
+    "hash": "sha256-G/wFTLFuhueMhHrQ75FUwoWpv7FTMdnC+p52q1jT+po="
+  },
+  {
+    "pname": "sharpdbg",
+    "version": "0.1.22",
+    "hash": "sha256-5hhg4JsdYFizAxqutUldb6VVRiQ8FoXrF/cuMRbN4eM="
+  },
+  {
+    "pname": "sharpdbg.cli",
+    "version": "0.1.22",
+    "hash": "sha256-DXTMcwWmFEm5SJX26zVWck0/iZgKjuCznOegcWFI2Mk="
+  },
+  {
+    "pname": "streamjsonrpc",
+    "version": "2.26.165",
+    "hash": "sha256-e1ZYa14lJU02U44tqBDLtIl4ud7H5cnz7DkJa9FnDNs=",
+    "url": "https://pkgs.dev.azure.com/azure-public/3ccf6661-f8ce-4e8a-bb2e-eff943ddd3c7/_packaging/491596af-6d2d-439e-80bb-1ebb3b54f9a8/nuget/v3/flat2/streamjsonrpc/2.26.165/streamjsonrpc.2.26.165.nupkg"
+  },
+  {
+    "pname": "system.codedom",
+    "version": "10.0.10",
+    "hash": "sha256-xmuoa7ejwrNsha6hXLm0zsagGrUsoCe8Dd+5xFiNWvI="
+  },
+  {
+    "pname": "system.componentmodel.composition",
+    "version": "10.0.10",
+    "hash": "sha256-EBmfqd9YK1zk8TsudUUROvIjI+YfgBVktUgUC70omsE="
+  },
+  {
+    "pname": "system.composition",
+    "version": "10.0.10",
+    "hash": "sha256-u3CKzFRnQ10eMC67s610GQj5/CaEGxxpDtQB028NbzA="
+  },
+  {
+    "pname": "system.composition.attributedmodel",
+    "version": "10.0.10",
+    "hash": "sha256-aGKpD94yaSuK0vmdV8tSPZ4BtHaFZ90H2XxbePvmaMs="
+  },
+  {
+    "pname": "system.composition.convention",
+    "version": "10.0.10",
+    "hash": "sha256-o+ptLKlKBZAYri+QVDCeP4ljfXDCQ176fUaI0FeHL2o="
+  },
+  {
+    "pname": "system.composition.hosting",
+    "version": "10.0.10",
+    "hash": "sha256-VMZs+YqwwIJsCpUiC+kdbDjG7l+qnjk7Nq4Tnbtg058="
+  },
+  {
+    "pname": "system.composition.runtime",
+    "version": "10.0.10",
+    "hash": "sha256-HTIvnvhcTdMdEv7Y20vK+VuQy9reqOfMQRKWjzeEr+I="
+  },
+  {
+    "pname": "system.composition.typedparts",
+    "version": "10.0.10",
+    "hash": "sha256-Qx3V/LSM5jHwnHVl77w3G7jK3EhnFWgmWxCAJ1Fyres="
+  },
+  {
+    "pname": "system.configuration.configurationmanager",
+    "version": "10.0.10",
+    "hash": "sha256-NsxFkMIcwwlosEizeswM8CkiS5Eso3gU3IorLW0fNlg="
+  },
+  {
+    "pname": "system.configuration.configurationmanager",
+    "version": "10.0.14",
+    "hash": "sha256-/iU4hV51CrFejIP4G3noalVXAHNgQbDR9RxAkIJsI5s="
+  },
+  {
+    "pname": "system.configuration.configurationmanager",
+    "version": "4.5.0",
+    "hash": "sha256-TICO+mteKMC+kUTF2ooLBv2E+pwoSa/4gwcbW4nwN7s="
+  },
+  {
+    "pname": "system.configuration.configurationmanager",
+    "version": "7.0.0",
+    "hash": "sha256-SgBexTTjRn23uuXvkzO0mz0qOfA23MiS4Wv+qepMLZE="
+  },
+  {
+    "pname": "system.diagnostics.eventlog",
+    "version": "10.0.10",
+    "hash": "sha256-W9svfJjduqOvqDmAYxu051l61Kr2SZHYmDXhSBIdSmE="
+  },
+  {
+    "pname": "system.diagnostics.eventlog",
+    "version": "10.0.14",
+    "hash": "sha256-TNLcnX9ZsTbERamYOOIY69TK/lOgKXfoy1MllxNXs34="
+  },
+  {
+    "pname": "system.diagnostics.performancecounter",
+    "version": "7.0.0",
+    "hash": "sha256-t+l5WgfxivrZhWKjr0rpqtCcNXyRgytsGgWf/BIv5PU="
+  },
+  {
+    "pname": "system.management",
+    "version": "10.0.10",
+    "hash": "sha256-FAyMQ6ouxpt5/tdVv62lNp/3hiUbV8uAI4YoKMmj2oE="
+  },
+  {
+    "pname": "system.management",
+    "version": "5.0.0",
+    "hash": "sha256-upx2lBRhITuOz9rKth+pBNGvxaLNU3ZOSaS0D+7YHiY="
+  },
+  {
+    "pname": "system.reflection.metadataloadcontext",
+    "version": "10.0.14",
+    "hash": "sha256-7JIvaEVEYYI0X9xNLEV3YtyLAEK+oT8Fo5OoRQ1ZYvo="
+  },
+  {
+    "pname": "system.security.cryptography.pkcs",
+    "version": "11.0.1",
+    "hash": "sha256-dTcstOrr0VWhVNMzxopOSbqCPDbyXagXdxb4bRvCDg4="
+  },
+  {
+    "pname": "system.security.cryptography.pkcs",
+    "version": "8.0.1",
+    "hash": "sha256-KMNIkJ3yQ/5O6WIhPjyAIarsvIMhkp26A6aby5KkneU="
+  },
+  {
+    "pname": "system.security.cryptography.protecteddata",
+    "version": "10.0.10",
+    "hash": "sha256-sKm55fvpXHZIH5Jw+zTz06BwMb8Nog5+1LgxPyU5lbk="
+  },
+  {
+    "pname": "system.security.cryptography.protecteddata",
+    "version": "10.0.14",
+    "hash": "sha256-atoYZG7zRdPkPiXqUpc9XLqYz5ED3xTfChj+toX6fzU="
+  },
+  {
+    "pname": "system.security.cryptography.protecteddata",
+    "version": "11.0.1",
+    "hash": "sha256-AEj0WQ1rg9W6hEu/tw8N67WIFrnp0dZ05owM2eCIBZ8="
+  },
+  {
+    "pname": "system.security.cryptography.protecteddata",
+    "version": "8.0.0",
+    "hash": "sha256-fb0pa9sQxN+mr0vnXg1Igbx49CaOqS+GDkTfWNboUvs="
+  },
+  {
+    "pname": "system.security.permissions",
+    "version": "10.0.10",
+    "hash": "sha256-vY1j0WXgY0XqdXlaK2QGEoi4vuIKoO7UUGd/9ZDyBtw="
+  },
+  {
+    "pname": "system.security.permissions",
+    "version": "8.0.0",
+    "hash": "sha256-+YUPY+3HnTmfPLZzr+5qEk0RqalCbFZBgLXee1yCH1M="
+  },
+  {
+    "pname": "system.windows.extensions",
+    "version": "10.0.10",
+    "hash": "sha256-jAbvbOUPHvVDZuWKoIr2AtKNWFTnopK/QEK2rmnL4lo="
+  },
+  {
+    "pname": "zlinq",
+    "version": "1.6.1",
+    "hash": "sha256-x70eh2oxwRWsyxhNuNU3kqScYiAnlRXU9ZWcek8L5os="
+  }
+]
