@@ -10,26 +10,6 @@
     "hash": "sha256-kRcEF39zogEKOu3m/xpu8gl3IJjWWU19ZT8JR12KRhQ="
   },
   {
-    "pname": "godot.net.sdk",
-    "version": "4.8.0",
-    "hash": "sha256-hV4WRthzCoVv0Ow9X2RFnc2lTGb9Wy2+fLrRf1Z6Kow="
-  },
-  {
-    "pname": "godot.sourcegenerators",
-    "version": "4.8.0",
-    "hash": "sha256-GNIjRnkiHPNhlj6gzzC9FsjjZEa1YAJR+YhYwTcnl2s="
-  },
-  {
-    "pname": "godotsharp",
-    "version": "4.8.0",
-    "hash": "sha256-/2MuqI9VXqa9diMgoAqI0BLBkRRVEKq3fWtRqvCvOWA="
-  },
-  {
-    "pname": "godotsharpeditor",
-    "version": "4.8.0",
-    "hash": "sha256-qPEhI8UD4LhZ43dIjeg9UVVnXZpSJtsMayQ0b8HAHXk="
-  },
-  {
     "pname": "humanizer.core",
     "version": "2.14.1",
     "hash": "sha256-EXvojddPu+9JKgOG9NSQgUTfWq1RpOYw7adxDPKDJ6o="
