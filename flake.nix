@@ -1,5 +1,4 @@
-# SharpIDE is a .NET IDE built on Godot 4.8 ("mono"/C# edition) with a
-# Photino (WebKitGTK) based alternative shell. Upstream's toolchain is:
+# SharpIDE is a .NET IDE built on Godot 4.8
 #
 #   - .NET SDK 11.0.100            (global.json, rollForward latestFeature)
 #   - Godot 4.8-stable             (Godot.NET.Sdk/4.8.0, project.godot)
@@ -11,7 +10,6 @@
 #
 #   nix develop            -> Godot 4.8 mono editor + .NET SDK 11 (default)
 #   nix develop .#godot    -> same
-#   nix develop .#photino  -> .NET 11 + WebKitGTK stack for the Photino shell
 #   nix run .#godot        -> launch the Godot 4.8 mono editor directly
 #
 # Inside the default shell, building/running mirrors CONTRIBUTING.md and CI:
@@ -113,46 +111,10 @@
             };
           };
 
-          photino = {
-            shell = pkgs.mkShell {
-              name = "sharpide-photino";
-
-              packages = [
-                dotnet-sdk
-                pkgs.gtk3
-                pkgs.webkitgtk_4_1
-                pkgs.libnotify
-                pkgs.glib
-                pkgs.glib-networking
-                pkgs.gsettings-desktop-schemas
-                pkgs.pkg-config
-              ];
-
-              DOTNET_ROOT = "${dotnet-sdk}/share/dotnet";
-
-              shellHook = ''
-                export DOTNET_CLI_TELEMETRY_OPTOUT=1
-                export DOTNET_NOLOGO=1
-                export DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
-                export GIO_EXTRA_MODULES="${pkgs.glib-networking}/lib/gio/modules"
-                export XDG_DATA_DIRS="${pkgs.gsettings-desktop-schemas}/share:$XDG_DATA_DIRS"
-                export LD_LIBRARY_PATH="${
-                  pkgs.lib.makeLibraryPath [
-                    pkgs.gtk3
-                    pkgs.webkitgtk_4_1
-                    pkgs.libnotify
-                  ]
-                }''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-                echo "SharpIDE Photino dev shell: .NET $(dotnet --version) + WebKitGTK"
-                echo "  dotnet publish ./src/SharpIDE.Photino/SharpIDE.Photino.csproj -c Release"
-              '';
-            };
-          };
-
           sharpide = rec {
             version = "0.1.37";
 
-            godot = pkgs.buildDotnetModule {
+            package = pkgs.buildDotnetModule {
               pname = "sharpide";
               inherit version;
 
@@ -239,7 +201,9 @@
                 mv "$exportDir"/SharpIDE.x86_64 "$exportDir"/sharpide
                 chmod +x "$exportDir"/sharpide
 
-                makeWrapper "$exportDir"/sharpide "$out/bin/sharpide"
+                makeWrapper "$exportDir"/sharpide "$out/bin/sharpide" \
+                  --set DOTNET_ROOT "${dotnet-sdk}/share/dotnet" \
+                  --prefix PATH : "${dotnet-sdk}/bin"
 
                 runHook postInstall
               '';
@@ -263,7 +227,6 @@
           devShells = {
             default = godot.shell;
             godot = godot.shell;
-            photino = photino.shell;
           };
 
           # Reusable from other flakes / CI:
@@ -274,7 +237,7 @@
             godot-mono = godot-mono;
             godot-export-templates = godot-export-templates;
 
-            sharpide-godot = sharpide.godot;
+            sharpide = sharpide;
           };
         }
       );
