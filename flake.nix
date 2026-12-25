@@ -237,7 +237,7 @@
             godot-mono = godot-mono;
             godot-export-templates = godot-export-templates;
 
-            sharpide = sharpide;
+            sharpide = sharpide.package;
           };
         }
       );
